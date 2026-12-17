@@ -1,0 +1,31 @@
+﻿Metric,Environment A,Environment B,Difference (B-A),Status,Notes
+Environment description,Development launcher via Python 3.11 venv (normal Windows environment),Portable frozen AFM-TRIAD.exe extracted fresh to path with spaces,,VERIFIED,Both use identical engines/configs/input bytes
+Application version,1.0.0,1.0.0,,VERIFIED,
+Runtime executable path,G:\michack-afm\.venv\Scripts\python.exe,C:\Users\worap\AppData\Local\Temp\opencode\TRIAD ENV B vpp3slwu\Portable App Extracted (path with spaces)\AFM-TRIAD.exe,,VERIFIED,Env B loaded libraries from extracted _internal folder
+Bundled runtime origin,venv Python 3.11.9 + site-packages (host),"_internal/python311.dll, python3.dll, numpy/scipy/pandas/h5py/NSFopen from extracted folder",,VERIFIED,Env B memory-map sample confirms paths inside extracted app folder
+Dependency requirements,Python 3.11 venv with requirements.txt,None manually installed (bundled runtime),,VERIFIED,Node.js not required/used at runtime
+Application launch / cold start (s),3.63,9.27,+5.64,PASS,time to health endpoint ready; single fresh process per environment
+SIMULATE ? end-to-end API median over 3 runs (s),5.55,6.5,+0.95,PASS,"A runs [12.49, 4.984, 5.55]; B runs [13.531, 5.783, 6.5]"
+SIMULATE ? in-app processing+figures+report runtime median (s),5.43,5.66,+0.23,PASS,reported runtime_sec inside engine response; includes dataset load/compute/plots/HTML report where available
+SIMULATE ? dataset load reference (s),0.0,0.0,+0,REFERENCE,no external dataset; synthetic inputs generated in memory
+SIMULATE ? CPU utilisation median (% of all logical cores),11.9,11.4,-0.5,RECORDED,"A runs [10.4, 12.0, 11.9]; B runs [5.8, 12.2, 11.4]"
+"SIMULATE ? peak RAM, process tree median (MB)",181.9,171.6,-10.3,RECORDED,"A runs [146.7, 181.9, 189.1]; B runs [168.5, 171.6, 181.5]"
+SIMULATE ? export valid & scientific report present,True,True,+0,PASS,report chars A=3702 B=3702
+ASSESS ? end-to-end API median over 3 runs (s),3.5,4.848,+1.348,PASS,"A runs [5.567, 3.5, 3.3]; B runs [7.814, 4.848, 3.075]"
+ASSESS ? in-app processing+figures+report runtime median (s),3.16,4.47,+1.31,PASS,reported runtime_sec inside engine response; includes dataset load/compute/plots/HTML report where available
+ASSESS ? dataset load reference (s),1.074,1.074,+0,REFERENCE,"load_image -> (500, 500) Forward/Backward in m"
+ASSESS ? CPU utilisation median (% of all logical cores),10.7,10.8,+0.1,RECORDED,"A runs [10.4, 10.7, 11.4]; B runs [7.3, 10.8, 11.1]"
+"ASSESS ? peak RAM, process tree median (MB)",327.3,351.5,+24.2,RECORDED,"A runs [315.0, 327.3, 349.4]; B runs [325.7, 363.0, 351.5]"
+ASSESS ? export valid & scientific report present,True,True,+0,PASS,report chars A=4338 B=4338
+RECONSTRUCT ? end-to-end API median over 3 runs (s),8.313,6.1,-2.213,PASS,"A runs [8.313, 4.452, 8.34]; B runs [3.973, 7.939, 6.1]"
+RECONSTRUCT ? in-app processing+figures+report runtime median (s),,,,PASS,reported runtime_sec inside engine response; includes dataset load/compute/plots/HTML report where available
+RECONSTRUCT ? dataset load reference (s),0.546,0.546,+0,REFERENCE,"open_nma + 2,048 Forward training curves in blocks"
+RECONSTRUCT ? CPU utilisation median (% of all logical cores),10.2,10.5,+0.3,RECORDED,"A runs [10.4, 10.2, 9.4]; B runs [10.5, 10.8, 10.1]"
+"RECONSTRUCT ? peak RAM, process tree median (MB)",636.9,573.0,-63.9,RECORDED,"A runs [472.2, 644.0, 636.9]; B runs [477.2, 655.5, 573.0]"
+RECONSTRUCT ? export valid & scientific report present,True,True,+0,PASS,report chars A=4724 B=4724
+SIMULATE numerical consistency,peak |dx| 0.2140126159 ?m; peak |dz| 166.9919376 nm; hold ?z 56.8124400 nm,identical to Environment A and standalone baseline,,PASS,A == B exactly; matches standalone frozen values within 1e-9
+ASSESS numerical consistency,score 69.47 (subscores 75.0/71.5/66.7/61.5),score 69.47 (identical),,PASS,Standalone afm_quality.assess_image = 69.4727; both within 0.01 (summary rounded to 2 dp)
+RECONSTRUCT numerical consistency (interactive NHF mode),RMSE 0.0873 nN; MAE 0.0615; peak err 0.0387; adh err 0.1987; k=17; rank 4,identical to Environment A,,PASS,"A == B exactly; declared interactive demonstration subset, not the full grouped 73,728-curve study"
+Errors and warnings,None during benchmark runs,None during benchmark runs,,PASS,All runs ok=true; no HTTP/JS errors observed
+Overall execution status,All 3 modules x 3 runs passed,All 3 modules x 3 runs passed,,PASS,"Total 18 benchmark requests, 18 successful; separate portable acceptance suite 43/43 PASS"
+Genuine clean Windows verification,N/A,NOT TESTED ? no Windows Sandbox/VM found; restricted-PATH portable test PASS,,NOT TESTED,Not equivalent to clean-machine verification; requires separate clean VM

@@ -1,0 +1,127 @@
+1
+00:00:00,000 --> 00:00:04,615
+AFM TRIAD is one offline workbench for three
+Microscopy Hackathon challenges.
+
+2
+00:00:04,615 --> 00:00:09,692
+thermal drift, image quality, and force-curve
+reconstruction.
+
+3
+00:00:09,692 --> 00:00:15,231
+Challenge 2.10 asks how heat bends an AFM
+image.
+
+4
+00:00:15,231 --> 00:00:19,385
+Challenge 1.12 asks how to separate real
+detail from noise and artifacts.
+
+5
+00:00:19,385 --> 00:00:24,462
+Challenge 1.14 asks how much force-curve data
+can be removed while preserving measurements.
+
+6
+00:00:24,462 --> 00:00:30,923
+For thermal drift, a four-node RC twin couples
+stage, holder, scanner and ambient enclosure.
+
+7
+00:00:30,923 --> 00:00:35,538
+A timed raster scan applies XYZ displacement
+at each pixel timestamp.
+
+8
+00:00:35,538 --> 00:00:41,077
+Nominal lateral drift peaks at 0.214
+micrometres; vertical drift reaches 167 nanometres.
+
+9
+00:00:41,077 --> 00:00:47,077
+During a flat 300-second hold, vertical drift
+still grows 56.8 nanometres.
+
+10
+00:00:47,077 --> 00:00:50,308
+A held-out programme produces larger drift,
+
+11
+00:00:50,308 --> 00:00:54,923
+and faster heating raises hold drift rate
+while lowering early-plateau image error.
+
+12
+00:00:54,923 --> 00:01:00,000
+For image quality, Q combines reproducible
+multiscale detail, noise,
+
+13
+00:01:00,000 --> 00:01:03,692
+line artifacts and consistency, calibrated
+without quality labels.
+
+14
+00:01:03,692 --> 00:01:08,308
+Across 40 scans and 1,480 corruptions, Q falls
+for noise, lines and spikes,
+
+15
+00:01:08,308 --> 00:01:13,385
+and penalises over-smoothing where roughness
+and sharpness baselines fail.
+
+16
+00:01:13,385 --> 00:01:16,154
+Mild blur and shared stripes remain documented
+failures.
+
+17
+00:01:16,154 --> 00:01:20,308
+For force curves, each map is split into
+held-out row bands.
+
+18
+00:01:20,308 --> 00:01:25,385
+We compare interpolation with low-rank PCA and
+training-derived sampling.
+
+19
+00:01:25,385 --> 00:01:30,923
+At five percent retained samples, PCA cuts curve
+error to 0.37 nanonewtons, or 0.25 with importance sampling,
+
+20
+00:01:30,923 --> 00:01:36,000
+versus about 0.9 for interpolation. At ten
+percent or more, cubic spline remains strong.
+
+21
+00:01:36,000 --> 00:01:40,154
+Payload falls by roughly ninety to ninety-five
+percent offline.
+
+22
+00:01:40,154 --> 00:01:44,308
+AFM TRIAD puts all three validated engines in
+one local workbench.
+
+23
+00:01:44,308 --> 00:01:49,385
+Portable acceptance passed forty-three of
+forty-three checks with identical numerical outputs.
+
+24
+00:01:49,385 --> 00:01:52,615
+Limits remain synthetic or retrospective,
+
+25
+00:01:52,615 --> 00:01:56,308
+with offline payload estimates, not instrument
+speed-up claims.
+
+26
+00:01:56,308 --> 00:02:00,000
+All three projects are reproducible and ready
+for human review.

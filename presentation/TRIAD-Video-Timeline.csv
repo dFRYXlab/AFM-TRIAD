@@ -1,0 +1,11 @@
+﻿slide,start_s,end_s,duration_s,start_time,end_time,section
+1,0,9,9,00:00,00:09,Title
+2,9,23,14,00:09,00:23,Motivation and three challenges
+3,23,34,11,00:23,00:34,SIMULATE methodology
+4,34,53,19,00:34,00:53,SIMULATE results
+5,53,62,9,00:53,01:02,ASSESS methodology
+6,62,74,12,01:02,01:14,ASSESS results
+7,74,83,9,01:14,01:23,RECONSTRUCT methodology
+8,83,98,15,01:23,01:38,RECONSTRUCT results
+9,98,108,10,01:38,01:48,Workbench integration and execution evidence
+10,108,120,12,01:48,02:00,"Contributions, limitations and readiness"

@@ -1,0 +1,44 @@
+﻿slide,click,shape_id,effect,cue
+1,1,4,fade,Title subtitle and module list appear on click
+2,1,5,fade/wipe,Challenge 2.10 question appears on click
+2,2,6,fade/wipe,Challenge 1.12 question appears on click
+2,3,7,wipe/appear,Challenge 1.14 question appears on click
+2,4,8,wipe/appear,Shared principle appears on click
+3,1,6,fade/wipe,Methodology figure Fade
+3,2,8,fade/wipe,Four-node RC model Wipe
+3,3,9,fade/wipe,Thermomechanical read-out Wipe
+3,4,10,fade/wipe,Raster scan timing Wipe
+4,1,6,fade,Figure 4 XYZ drift Fade
+4,2,7,wipe,Nominal peak drift Wipe
+4,3,8,wipe,Plateau continuation Wipe
+4,4,10,pulse,Emphasis pulse on take-away
+4,5,9,wipe,Held-out and sweeps Wipe
+5,1,6,fade,Methodology schematic Fade
+5,2,8,wipe,Four components Wipe
+5,3,9,wipe,Calibration Wipe
+5,4,10,wipe,Why it matters Wipe
+6,1,6,fade,Corruption response figure Fade
+6,2,7,wipe,Cohort Q Wipe
+6,3,8,wipe,Corruption drops Wipe
+6,4,10,pulse,Emphasis pulse on failure cases
+6,5,9,wipe,Over-smoothing/baselines Wipe
+7,1,6,fade,Methodology figure Fade
+7,2,8,wipe,Grouped hold-out Wipe
+7,3,9,wipe,Sampling and methods Wipe
+7,4,10,wipe,Measurements and metrics Wipe
+8,1,6,fade,Error vs fraction figure Fade
+8,2,8,wipe,Curve error at 5% Wipe
+8,3,9,wipe,Physical measurement trade-offs Wipe
+8,4,11,pulse,Emphasis pulse on working point
+8,5,10,wipe,Data size/failure cases Wipe
+9,1,6,appear,Engine boxes Appear
+9,2,8,fade,UI box Fade after arrow Wipe
+9,3,9,fade,Export box Fade
+9,4,13,fade,SIMULATE screenshot Fade
+9,5,14,wipe,ASSESS screenshot Wipe
+9,6,15,wipe,RECONSTRUCT screenshot Wipe
+9,7,19,fade,Execution evidence summary Fade
+10,1,6,fade,Scientific contributions Fade
+10,2,7,wipe,Limitations and status Wipe
+10,3,8,fade,Ready for owner review Fade
+10,4,9,appear,References Appear
