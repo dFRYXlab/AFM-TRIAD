@@ -1,0 +1,55 @@
+{
+  "file": "Bob_A_19.nhf",
+  "shape": [
+    500,
+    500
+  ],
+  "fov_um": 1.0,
+  "conditions": {
+    "clean": {
+      "corruption": "clean",
+      "level": 0.0,
+      "score": 77.53168081174572,
+      "detail": 86.44093672531143,
+      "noise": 75.12349065690094,
+      "line": 58.37036905673268,
+      "consistency": 79.21904129593239
+    },
+    "noise": {
+      "corruption": "noise",
+      "level": 1.0,
+      "score": 33.62551512905819,
+      "detail": 86.95422010180182,
+      "noise": 5.9068976511902465,
+      "line": 31.24956128217823,
+      "consistency": 30.889921942268533
+    },
+    "blur_mild": {
+      "corruption": "blur",
+      "level": 0.75,
+      "score": 80.59534029637501,
+      "detail": 84.57164704959864,
+      "noise": 84.31878743569818,
+      "line": 64.59359293057604,
+      "consistency": 82.19150336991903
+    },
+    "blur_heavy": {
+      "corruption": "blur",
+      "level": 6.0,
+      "score": 66.97641214540585,
+      "detail": 38.973140714932256,
+      "noise": 99.74537910143434,
+      "line": 87.51325837547486,
+      "consistency": 98.65164397628386
+    },
+    "shared_stripe": {
+      "corruption": "shared_stripe",
+      "level": 0.4,
+      "score": 53.76001361858832,
+      "detail": 93.97942926102145,
+      "noise": 76.37032437600817,
+      "line": 3.4516999000126574,
+      "consistency": 86.26318099922364
+    }
+  }
+}
