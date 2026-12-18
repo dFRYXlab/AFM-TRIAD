@@ -1,1 +1,0 @@
-A F M Triad, by d-Fryx Lab. Challenge one point twelve: Data Quality. Distinguishing genuine surface features from noise and artifacts in atomic force microscopy.

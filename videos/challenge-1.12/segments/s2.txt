@@ -1,1 +1,0 @@
-A F M images mix real topography with noise, scan-line glitches and spikes. A smoothness metric rewards over-smoothing, and a sharpness metric rewards noise. We used forty real Nanosurf scans of silicon, five hundred by five hundred pixels, with no quality labels.

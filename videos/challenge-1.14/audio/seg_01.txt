@@ -1,1 +1,0 @@
-A F M TRIAD, by d FRYX LAB, for Microscopy Hackathon 3. Challenge one point fourteen: force curve reconstruction. We ask how much force curve data can be removed, while still preserving curve shape and the physical measurements extracted from it.

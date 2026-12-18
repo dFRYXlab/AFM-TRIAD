@@ -128,7 +128,6 @@ Raw NHF datasets are not included in this repository. Challenge 1.12 and 1.14 ex
 | **Challenge 1.14 poster** | [A1 PDF](presentation/posters/AFM-Force-Curve-1.14-A1.pdf) · [PNG preview](presentation/posters/AFM-Force-Curve-1.14-A1_preview.png) |
 | **Presentation** | [Editable PPTX](presentation/AFM-TRIAD-Presentation.pptx) · [PDF](presentation/AFM-TRIAD-Presentation.pdf) · [Speaking notes](presentation/SPEAKING-NOTES.md) · [Slides](presentation/slides/) |
 | **Presentation index** | [Complete asset index, figure gallery and links](presentation/PRESENTATION-INDEX.md) |
-| **Earlier videos and script** | [v1.0.0 Release](https://github.com/dFRYXlab/AFM-TRIAD/releases/tag/v1.0.0) (existing silent base video, provisional subtitles; no new video was produced for this pass) |
 | **Social preview** | [1280×640 project cover](presentation/previews/social-preview-1280x640.png) |
 
 Repository structure for new assets:

@@ -1,1 +1,0 @@
-Our method uses the paired forward and backward scans. Four interpretable sub-scores measure reproducible detail, noise, line artifacts, and trace-retrace consistency. A weighted geometric mean gives a score from zero to one hundred. Constants are cohort medians, so no labels are used.

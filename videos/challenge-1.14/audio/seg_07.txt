@@ -1,1 +1,0 @@
-The same engine runs in the A F M TRIAD Workbench reconstruct workflow. All four official expected outputs are delivered: reconstructed force curves, a data size comparison, a reconstruction error comparison, and peak force and adhesion accuracy.

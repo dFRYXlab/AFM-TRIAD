@@ -1,1 +1,0 @@
-The score runs as the Assess module in the TRIAD Workbench, with a per-scan breakdown, exported reports, and forty-eight automated tests.

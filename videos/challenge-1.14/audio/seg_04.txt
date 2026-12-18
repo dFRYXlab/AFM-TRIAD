@@ -1,1 +1,0 @@
-At twenty five to fifty percent retained, cubic spline gives the lowest error. At ten percent, results are mixed. At five percent, P C A cuts curve error from about zero point nine one nanonewtons to zero point three seven, and importance sampling lowers it to zero point two five.

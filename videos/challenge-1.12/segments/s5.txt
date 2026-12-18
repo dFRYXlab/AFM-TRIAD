@@ -1,1 +1,0 @@
-Next, we applied fourteen hundred eighty synthetic corruptions to the real scans. At the strongest level of every primary family, all forty clean scans scored higher than their corrupted versions. Strong noise dropped the median score to seventeen point three.

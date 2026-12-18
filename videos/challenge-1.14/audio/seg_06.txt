@@ -1,1 +1,0 @@
-Keeping five percent of samples reduces the estimated raw curve payload by about ninety five percent. No single method wins everywhere: spline is best at high retention, P C A at very low retention.

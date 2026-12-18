@@ -1,1 +1,0 @@
-All core outputs of the brief are delivered in synthetic scope: internal thermal states, four sensor readings, x y z drift, a distorted scan, a held out run, and sweeps. A repeated heating and cooling cycle and the optional extensions were not done. The model is not calibrated to any real instrument, so experimental validation is still needed.

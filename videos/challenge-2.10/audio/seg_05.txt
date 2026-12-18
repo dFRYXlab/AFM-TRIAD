@@ -1,1 +1,0 @@
-The distorted scan shows both a lateral shift and a height bias, with an image R M S E of seventy four point seven nanometres, and a mean bias of plus seventy point nine nanometres.
