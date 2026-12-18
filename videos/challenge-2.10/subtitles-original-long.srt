@@ -1,0 +1,173 @@
+1
+00:00:00,000 --> 00:00:06,316
+AFM TRIAD, by dFRYX LAB. Challenge two
+point ten: When Heat Bends the Image. A
+
+2
+00:00:06,316 --> 00:00:12,953
+digital twin of thermal drift in atomic
+force microscopy. All data in this work
+are
+
+3
+00:00:12,953 --> 00:00:13,752
+synthetic.
+
+4
+00:00:14,152 --> 00:00:19,806
+In AFM, heating the sample stage makes a
+stable surface appear to move and change
+
+5
+00:00:19,806 --> 00:00:25,324
+height. Stage, holder, scanner and
+enclosure respond at different rates, so
+drift
+
+6
+00:00:25,324 --> 00:00:30,910
+continues even during a constant
+temperature hold, and a raster scan
+records it as
+
+7
+00:00:30,910 --> 00:00:32,954
+shift, shear and height error.
+
+8
+00:00:33,354 --> 00:00:38,546
+We built a four node thermal R C network,
+propagated exactly with matrix
+
+9
+00:00:38,546 --> 00:00:44,604
+exponentials; a linear thermomechanical
+map to x, y and z displacement; four
+virtual
+
+10
+00:00:44,604 --> 00:00:50,590
+holder sensors with A R one readout noise;
+and a timed, two hundred fifty six pixel
+
+11
+00:00:50,590 --> 00:00:55,999
+raster scan over a synthetic reference
+surface. Parameters are illustrative
+
+12
+00:00:55,999 --> 00:00:58,019
+assumptions, not calibrated.
+
+13
+00:00:58,419 --> 00:01:03,779
+In the nominal run, heating at three
+degrees per minute to thirty seven
+degrees,
+
+14
+00:01:03,779 --> 00:01:09,073
+vertical drift rises by fifty six point
+eight nanometres during the flat, three
+
+15
+00:01:09,073 --> 00:01:14,701
+hundred second plateau. Twenty seconds
+into the hold, the stage is within one
+degree
+
+16
+00:01:14,701 --> 00:01:20,330
+of the setpoint, yet z drift still grows
+at zero point four five five nanometres
+per
+
+17
+00:01:20,330 --> 00:01:20,799
+second.
+
+18
+00:01:21,199 --> 00:01:26,829
+The distorted scan shows both a lateral
+shift and a height bias, with an image R M
+S
+
+19
+00:01:26,829 --> 00:01:32,459
+E of seventy four point seven nanometres,
+and a mean bias of plus seventy point nine
+
+20
+00:01:32,459 --> 00:01:33,196
+nanometres.
+
+21
+00:01:33,596 --> 00:01:38,890
+A held out heating programme, never used
+for setup, gives a peak z drift of two
+
+22
+00:01:38,890 --> 00:01:44,520
+hundred ten nanometres. Sweeps show that
+faster heating raises the drift
+accumulated
+
+23
+00:01:44,520 --> 00:01:49,948
+during the hold, from thirty one point six
+to eighty five point three nanometres.
+
+24
+00:01:50,348 --> 00:01:56,432
+Twenty seven automated tests pass,
+including zero excitation, long time
+equilibrium,
+
+25
+00:01:56,432 --> 00:02:02,227
+and an independent O D E solver check
+agreeing within about two times ten to the
+
+26
+00:02:02,227 --> 00:02:07,660
+minus nine degrees. The same simulation
+runs interactively in the AFM TRIAD
+
+27
+00:02:07,660 --> 00:02:08,384
+Workbench.
+
+28
+00:02:08,784 --> 00:02:14,486
+All core outputs of the brief are
+delivered in synthetic scope: internal
+thermal
+
+29
+00:02:14,486 --> 00:02:20,189
+states, four sensor readings, x y z drift,
+a distorted scan, a held out run, and
+
+30
+00:02:20,189 --> 00:02:25,962
+sweeps. A repeated heating and cooling
+cycle and the optional extensions were not
+
+31
+00:02:25,962 --> 00:02:31,949
+done. The model is not calibrated to any
+real instrument, so experimental
+validation
+
+32
+00:02:31,949 --> 00:02:33,090
+is still needed.
+
+33
+00:02:33,490 --> 00:02:41,475
+Code, figures, tests and documentation are
+available at github.com/dFRYXlab
+
+34
+00:02:41,475 --> 00:02:45,182
+/AFM-TRIAD. Thank you.

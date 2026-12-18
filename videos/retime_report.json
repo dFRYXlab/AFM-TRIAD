@@ -1,0 +1,17 @@
+{
+  "2.10": {
+    "original_s": 165.64,
+    "tempo_factor": 1.3803,
+    "final_s": 120.16
+  },
+  "1.12": {
+    "original_s": 142.81,
+    "tempo_factor": 1.1901,
+    "final_s": 120.13
+  },
+  "1.14": {
+    "original_s": 160.85,
+    "tempo_factor": 1.3404,
+    "final_s": 120.17
+  }
+}

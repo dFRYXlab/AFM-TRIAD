@@ -1,8 +1,13 @@
+<!-- triad-nav -->
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · [2.10 SIMULATE](../challenge-2.10/README.md) · [1.12 ASSESS](../challenge-1.12/README.md) · **1.14 RECONSTRUCT**
+
 # Challenge 1.14 — Force Curve Reconstruction: Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction
 
 **Official challenge 1.14:** *Force Curve Reconstruction* (Héctor Corte-León and Hans Gunstheimer, Nanosurf) · Microscopy Hackathon 3.
 **Project:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction (module **RECONSTRUCT** in AFM TRIAD).
 **Status:** implemented, tested (45 tests) and statistically evaluated on all 9 official WaveMode NMA files; **offline subsampling study only** — no instrument acquisition-speed claim.
+
+> **Project materials:** [▶ Video](../../videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [Poster PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.14-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [Expected Output](docs/EXPECTED-OUTPUT-ASSESSMENT.md) · [Figures](figures/) · [Notebook](notebooks/force_curve_reconstruction_walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 1.14 results showcase](../../presentation/figures/showcase_1_14_force_recovery.png)
 
@@ -100,3 +105,6 @@ The evaluation expects the 9 official NHF files in the project data directory do
 ## 9. References and acknowledgments
 
 Héctor Corte-León and Hans Gunstheimer (Nanosurf), *Challenge 1.14: Force Curve Reconstruction*, Microscopy Hackathon 3 (2026). Official challenge repository: KalininGroup/2026_ML_for_Microscopy (MIT repository). Methods: Fritsch & Carlson (1980) PCHIP; Jolliffe (2002) PCA; Golub & Van Loan (2013) matrix computations. Reader verification: NSFopen 2.5.1 and Nanosurf Python 2.0.7. With thanks to the hackathon organisers, challenge proposers and open-source contributors.
+
+---
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · [2.10 SIMULATE](../challenge-2.10/README.md) · [1.12 ASSESS](../challenge-1.12/README.md) · **1.14 RECONSTRUCT**

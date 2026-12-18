@@ -29,4 +29,4 @@ Each challenge is an **independent submission package**. Synthetic (2.10) and re
 
 - A0 posters are the verified A1 vector posters scaled by √2 ([script](../poster/make_a0_from_a1.py)); scientific content is unchanged. Editable PPTX poster sources were **not** produced in this pass (NOT DONE).
 - Project-summary PDFs are rendered verbatim from each `submission/PROJECT_SUMMARY.md` ([script](../docs/project-summaries/make_summary_pdfs.py)); no numbers were added.
-- Videos use synthetic Windows SAPI text-to-speech. The voice is **not** a recording of the project owner.
+- Videos use synthetic Windows SAPI text-to-speech. The voice is **not** a recording of the project owner. Each video was uniformly retimed to ~120 s (speech tempo ×1.19–1.38, pitch preserved; [report](../videos/retime_report.json)). Challenge 2.10 subtitles spell numbers as spoken words.

@@ -1,43 +1,33 @@
-# Video verification - AFM TRIAD Challenge 2.10
+# Video verification — Challenge 2.10
 
-Voice: synthetic Windows SAPI (System.Speech) text-to-speech, NOT the owner's voice. Data shown: synthetic only.
+[🏠 AFM TRIAD home](../../README.md) · [Challenge 2.10 page](../../challenges/challenge-2.10/README.md)
 
-File size (bytes): 6361063
+Final file: `AFM-TRIAD-Challenge-2.10.mp4` (4491165 bytes). Voice: **synthetic Windows SAPI text-to-speech**, not a recording of the project owner.
+
+Retimed on 18 Dec 2026 with [`../retime_videos.py`](../retime_videos.py): uniform tempo factor applied to audio (atempo, pitch preserved) and video (setpts); SRT cues scaled by the same factor. Pre-retime SRT: `subtitles-original-long.srt`.
 
 ```
-[STREAM]
-index=0
 codec_name=h264
 profile=High
 codec_type=video
 width=1920
 height=1080
-pix_fmt=yuv420p
 r_frame_rate=30/1
-bit_rate=156569
-[/STREAM]
-[STREAM]
-index=1
+duration=120.066667
 codec_name=aac
 profile=LC
 codec_type=audio
 sample_rate=48000
 channels=2
 r_frame_rate=0/0
-bit_rate=141774
-[/STREAM]
-[FORMAT]
-duration=165.643359
-size=6361063
-bit_rate=307217
-[/FORMAT]
+duration=120.163438
+duration=120.163438
+size=4491165
+bit_rate=299003
+mean_volume: -23.4 dB
+max_volume: -2.9 dB
 ```
 
-Frames extracted: frames/frame_01s.png (t=1 s), frames/frame_mid.png (t=82.8217 s), frames/frame_end.png (t=164.643 s).
-
-## Visual inspection (frames viewed)
-- frame_mid.png: slide 5/9, Figure 5 (reference vs distorted maps) renders correctly.
-- frame_end.png: slide 9/9. DEFECT: the large first text line ("Code, figures, tests and documentation: challenges/challenge-2.10") is cut off at both edges. The other lines and the title bar render correctly.
-- Duration 165.6 s is longer than the 110–125 s target (SAPI Rate 0).
-
-To fix, change the slide-9 first line to a shorter string (or a smaller font) and set RATE=1 or cut narration in render_video.py, then rerun the script and verify_video.sh.
+- Full decode with ffmpeg: 0 errors.
+- Frames checked: `frames/retimed_t1s.png`, `frames/retimed_t60s.png`, `frames/retimed_t118s.png`.
+- NOT TESTED: human listening of the audio; frame-accurate subtitle/speech sync (cue times derive from measured segment lengths).

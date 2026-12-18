@@ -1,8 +1,13 @@
+<!-- triad-nav -->
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · **2.10 SIMULATE** · [1.12 ASSESS](../challenge-1.12/README.md) · [1.14 RECONSTRUCT](../challenge-1.14/README.md)
+
 # Challenge 2.10 — When Heat Bends the Image: A Digital Twin of Thermal Drift in AFM
 
 **Official challenge 2.10:** *When Heat Bends the Image: A Digital Twin of Thermal Drift in Atomic Force Microscopy* (Denis Alikin, University of Aveiro) · Microscopy Hackathon 3.
 **Project:** Modeling Time-Dependent Thermal Drift and Raster-Scan Distortion in Atomic Force Microscopy (module **SIMULATE** in AFM TRIAD).
 **Status:** implemented, tested (27 tests) and scientifically evaluated **within synthetic scope only**. All model parameters are **illustrative assumptions**; no experimental calibration is claimed.
+
+> **Project materials:** [▶ Video](../../videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [Poster PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-2.10-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [Expected Output](docs/EXPECTED-OUTPUT-ASSESSMENT.md) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 2.10 results showcase](../../presentation/figures/showcase_2_10_thermal_drift.png)
 
@@ -92,3 +97,6 @@ Inputs: [`configs/model.json`](configs/model.json), [`configs/programmes/nominal
 ## 9. References and acknowledgments
 
 Denis Alikin (University of Aveiro), *Challenge 2.10: When Heat Bends the Image: A Digital Twin of Thermal Drift in Atomic Force Microscopy*, Microscopy Hackathon 3 (2026). Official challenge repository: KalininGroup/2026_ML_for_Microscopy (MIT repository). With thanks to the hackathon organisers, challenge proposer and open-source scientific Python contributors.
+
+---
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · **2.10 SIMULATE** · [1.12 ASSESS](../challenge-1.12/README.md) · [1.14 RECONSTRUCT](../challenge-1.14/README.md)

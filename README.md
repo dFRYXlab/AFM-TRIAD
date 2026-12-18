@@ -6,6 +6,17 @@
 
 *Representative verified outputs: synthetic thermal-drift distortion (2.10), a real AFM scan under controlled noise (1.12), and a held-out force curve reconstructed from 5% of samples (1.14). Each module is an independent study; the workbench integrates their validated engines.*
 
+<!-- project-cards -->
+## Open a project
+
+| [Challenge 2.10 — SIMULATE](challenges/challenge-2.10/README.md) | [Challenge 1.12 — ASSESS](challenges/challenge-1.12/README.md) | [Challenge 1.14 — RECONSTRUCT](challenges/challenge-1.14/README.md) |
+|:---:|:---:|:---:|
+| [![2.10](presentation/figures/showcase_2_10_thermal_drift.png)](challenges/challenge-2.10/README.md) | [![1.12](presentation/figures/showcase_1_12_image_quality.png)](challenges/challenge-1.12/README.md) | [![1.14](presentation/figures/showcase_1_14_force_recovery.png)](challenges/challenge-1.14/README.md) |
+| *Thermal drift digital twin (synthetic)* | *Genuine features vs noise & artifacts (40 real scans)* | *Force-curve reconstruction (9 real NHF files)* |
+| **[Project page](challenges/challenge-2.10/README.md)**<br>[▶ Video](videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [Poster](poster/TRIAD-Challenge-2.10-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) | **[Project page](challenges/challenge-1.12/README.md)**<br>[▶ Video](videos/challenge-1.12/AFM-TRIAD-Challenge-1.12.mp4) · [Poster](poster/TRIAD-Challenge-1.12-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) | **[Project page](challenges/challenge-1.14/README.md)**<br>[▶ Video](videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [Poster](poster/TRIAD-Challenge-1.14-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
+
+All projects and materials: [challenges/README.md](challenges/README.md) · [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md)
+
 ## Submission packages — videos, posters, summaries
 
 Three independently usable submission packages. Full index: [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md).

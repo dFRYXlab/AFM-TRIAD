@@ -1,8 +1,13 @@
+<!-- triad-nav -->
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · [2.10 SIMULATE](../challenge-2.10/README.md) · **1.12 ASSESS** · [1.14 RECONSTRUCT](../challenge-1.14/README.md)
+
 # Challenge 1.12 — Data Quality: Genuine Surface Features versus Noise and Artifacts
 
 **Official challenge 1.12:** *Data Quality* (Héctor Corte-León and Hans Gunstheimer, Nanosurf) · Microscopy Hackathon 3.
 **Project:** Distinguishing Genuine Surface Features from Noise and Artifacts in Atomic Force Microscopy (module **ASSESS** in AFM TRIAD).
 **Status:** implemented, tested (48 tests) and evaluated on all 40 real experimental scans plus controlled corruptions; cohort-relative score, no verified quality labels.
+
+> **Project materials:** [▶ Video](../../videos/challenge-1.12/AFM-TRIAD-Challenge-1.12.mp4) · [Poster PDF](../../poster/TRIAD-Challenge-1.12-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.12-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [Expected Output](docs/EXPECTED-OUTPUT-ASSESSMENT.md) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 1.12 results showcase](../../presentation/figures/showcase_1_12_image_quality.png)
 
@@ -101,3 +106,6 @@ Final assets: [`run.py`](run.py), [`src/afm_quality/`](src/afm_quality/), [`conf
 ## 9. References and acknowledgments
 
 Héctor Corte-León and Hans Gunstheimer (Nanosurf), *Challenge 1.12: Data Quality*, Microscopy Hackathon 3 (2026). Official challenge repository: KalininGroup/2026_ML_for_Microscopy (MIT repository). Readers: NSFopen 2.5.1 and Nanosurf Python library. With thanks to the hackathon organisers, challenge proposers and open-source contributors.
+
+---
+[🏠 AFM TRIAD home](../../README.md) · [All projects](../README.md) · [2.10 SIMULATE](../challenge-2.10/README.md) · **1.12 ASSESS** · [1.14 RECONSTRUCT](../challenge-1.14/README.md)

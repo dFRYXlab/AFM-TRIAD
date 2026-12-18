@@ -1,35 +1,33 @@
-# Video Verification — Challenge 1.14
+# Video verification — Challenge 1.14
 
-File: `AFM-TRIAD-Challenge-1.14.mp4`. Voice: synthetic Windows SAPI TTS (System.Speech, Rate 0), NOT the owner's voice. Rendered by `render_video.py`.
+[🏠 AFM TRIAD home](../../README.md) · [Challenge 1.14 page](../../challenges/challenge-1.14/README.md)
 
-## ffprobe output
+Final file: `AFM-TRIAD-Challenge-1.14.mp4` (4079893 bytes). Voice: **synthetic Windows SAPI text-to-speech**, not a recording of the project owner.
+
+Retimed on 18 Dec 2026 with [`../retime_videos.py`](../retime_videos.py): uniform tempo factor applied to audio (atempo, pitch preserved) and video (setpts); SRT cues scaled by the same factor. Pre-retime SRT: `subtitles-original-long.srt`.
+
 ```
-[STREAM]
 codec_name=h264
-profile=Constrained Baseline
+profile=High
+codec_type=video
 width=1920
 height=1080
-pix_fmt=yuv420p
 r_frame_rate=30/1
-bit_rate=338978
-[/STREAM]
-[STREAM]
+duration=120.066667
 codec_name=aac
 profile=LC
+codec_type=audio
 sample_rate=48000
 channels=2
 r_frame_rate=0/0
-bit_rate=138709
-[/STREAM]
-[FORMAT]
-duration=160.850854
-size=9743966
-bit_rate=484621
-[/FORMAT]
+duration=120.165354
+duration=120.165354
+size=4079893
+bit_rate=271618
+mean_volume: -23.3 dB
+max_volume: -3.2 dB
 ```
 
-## Frames
-`frames/t001s.png`, `frames/t080s.png`, `frames/t159s.png` (extracted at 1 s, mid, end).
-
-## Issues
-- Duration 160.85 s exceeds the 110–125 s target; narration needs trimming and re-render to meet target.
+- Full decode with ffmpeg: 0 errors.
+- Frames checked: `frames/retimed_t1s.png`, `frames/retimed_t60s.png`, `frames/retimed_t118s.png`.
+- NOT TESTED: human listening of the audio; frame-accurate subtitle/speech sync (cue times derive from measured segment lengths).
