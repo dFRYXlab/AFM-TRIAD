@@ -1,0 +1,1 @@
+AFM TRIAD, by d FRYX lab. Challenge two point ten: When Heat Bends the Image. A digital twin of thermal drift in atomic force microscopy. All data in this work are synthetic.

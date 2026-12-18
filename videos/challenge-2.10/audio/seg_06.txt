@@ -1,0 +1,1 @@
+A held out heating programme, never used for setup, gives a peak z drift of two hundred ten nanometres. Sweeps show that faster heating raises the drift accumulated during the hold, from thirty one point six to eighty five point three nanometres.

@@ -1,0 +1,1 @@
+The expected output, an interpretable multi-component quality score, is delivered and evaluated. Limitations: the score is cohort-relative, corruptions are synthetic, mild shared stripes are not penalized, and small spikes fall below a detection limit. Experimental validation is still needed.

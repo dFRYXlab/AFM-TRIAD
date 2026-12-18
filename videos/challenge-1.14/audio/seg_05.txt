@@ -1,0 +1,1 @@
+For peak repulsive force at five percent, P C A error is zero point one four nanonewtons, versus zero point three four to zero point four four for interpolation. Importance sampling also reduces adhesion error, to about zero point one eight nanonewtons.

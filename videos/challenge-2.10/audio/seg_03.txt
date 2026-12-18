@@ -1,0 +1,1 @@
+We built a four node thermal R C network, propagated exactly with matrix exponentials; a linear thermomechanical map to x, y and z displacement; four virtual holder sensors with A R one readout noise; and a timed, two hundred fifty six pixel raster scan over a synthetic reference surface. Parameters are illustrative assumptions, not calibrated.

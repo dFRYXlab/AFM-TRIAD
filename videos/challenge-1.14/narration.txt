@@ -1,0 +1,17 @@
+[1] A F M TRIAD, by d FRYX LAB, for Microscopy Hackathon 3. Challenge one point fourteen: force curve reconstruction. We ask how much force curve data can be removed, while still preserving curve shape and the physical measurements extracted from it.
+
+[2] We used all nine official Nanosurf WaveMode files, about four point nine gigabytes of real polymer force maps. Force is calibrated in nanonewtons from the file metadata. No constants were invented.
+
+[3] Each map is split into contiguous row bands, and one band is held out for testing. Curves are subsampled to fifty, twenty five, ten and five percent. We compare linear, P CHIP and cubic spline interpolation with a low rank P C A model, using uniform or training derived importance sampling. Seventy three thousand, seven hundred twenty eight held out curves are evaluated per condition.
+
+[4] At twenty five to fifty percent retained, cubic spline gives the lowest error. At ten percent, results are mixed. At five percent, P C A cuts curve error from about zero point nine one nanonewtons to zero point three seven, and importance sampling lowers it to zero point two five.
+
+[5] For peak repulsive force at five percent, P C A error is zero point one four nanonewtons, versus zero point three four to zero point four four for interpolation. Importance sampling also reduces adhesion error, to about zero point one eight nanonewtons.
+
+[6] Keeping five percent of samples reduces the estimated raw curve payload by about ninety five percent. No single method wins everywhere: spline is best at high retention, P C A at very low retention.
+
+[7] The same engine runs in the A F M TRIAD Workbench reconstruct workflow. All four official expected outputs are delivered: reconstructed force curves, a data size comparison, a reconstruction error comparison, and peak force and adhesion accuracy.
+
+[8] Limitations. This is offline subsampling only, with no instrument acquisition test, and payload savings are estimated. Sharp peaks, missed adhesion dips and anomalous pixels cause extreme failures, shown here.
+
+[9] Code, figures and results are available at github dot com, slash d FRYX lab, slash A F M dash TRIAD. Thank you.

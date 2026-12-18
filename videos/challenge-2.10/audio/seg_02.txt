@@ -1,0 +1,1 @@
+In A F M, heating the sample stage makes a stable surface appear to move and change height. Stage, holder, scanner and enclosure respond at different rates, so drift continues even during a constant temperature hold, and a raster scan records it as shift, shear and height error.

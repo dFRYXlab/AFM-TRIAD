@@ -1,0 +1,1 @@
+Twenty seven automated tests pass, including zero excitation, long time equilibrium, and an independent O D E solver check agreeing within about two times ten to the minus nine degrees. The same simulation runs interactively in the AFM TRIAD Workbench.

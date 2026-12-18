@@ -1,0 +1,1 @@
+We used all nine official Nanosurf WaveMode files, about four point nine gigabytes of real polymer force maps. Force is calibrated in nanonewtons from the file metadata. No constants were invented.

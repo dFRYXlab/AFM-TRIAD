@@ -1,0 +1,1 @@
+Limitations. This is offline subsampling only, with no instrument acquisition test, and payload savings are estimated. Sharp peaks, missed adhesion dips and anomalous pixels cause extreme failures, shown here.

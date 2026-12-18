@@ -1,0 +1,1 @@
+In the nominal run, heating at three degrees per minute to thirty seven degrees, vertical drift rises by fifty six point eight nanometres during the flat, three hundred second plateau. Twenty seconds into the hold, the stage is within one degree of the setpoint, yet z drift still grows at zero point four five five nanometres per second.

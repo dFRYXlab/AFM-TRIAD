@@ -1,0 +1,145 @@
+1
+00:00:00,000 --> 00:00:04,228
+A F M TRIAD, by d FRYX LAB, for Microscopy Hackathon 3.
+
+2
+00:00:04,228 --> 00:00:06,458
+Challenge one point fourteen:
+
+3
+00:00:06,458 --> 00:00:08,533
+force curve reconstruction.
+
+4
+00:00:08,533 --> 00:00:17,287
+We ask how much force curve data can be removed, while still
+preserving curve shape and the physical measurements
+
+5
+00:00:17,287 --> 00:00:18,681
+extracted from it.
+
+6
+00:00:19,081 --> 00:00:27,143
+We used all nine official Nanosurf WaveMode files, about
+four point nine gigabytes of real polymer force maps.
+
+7
+00:00:27,143 --> 00:00:31,394
+Force is calibrated in nanonewtons from the file metadata.
+
+8
+00:00:31,394 --> 00:00:33,373
+No constants were invented.
+
+9
+00:00:33,773 --> 00:00:39,680
+Each map is split into contiguous row bands, and one band is
+held out for testing.
+
+10
+00:00:39,680 --> 00:00:44,434
+Curves are subsampled to fifty, twenty five, ten and five
+percent.
+
+11
+00:00:44,434 --> 00:00:52,488
+We compare linear, P CHIP and cubic spline interpolation
+with a low rank P C A model, using uniform or training
+
+12
+00:00:52,488 --> 00:00:54,519
+derived importance sampling.
+
+13
+00:00:54,519 --> 00:01:01,363
+Seventy three thousand, seven hundred twenty eight held out
+curves are evaluated per condition.
+
+14
+00:01:01,763 --> 00:01:07,454
+At twenty five to fifty percent retained, cubic spline gives
+the lowest error.
+
+15
+00:01:07,454 --> 00:01:09,935
+At ten percent, results are mixed.
+
+16
+00:01:09,935 --> 00:01:18,229
+At five percent, P C A cuts curve error from about zero
+point nine one nanonewtons to zero point three seven, and
+
+17
+00:01:18,229 --> 00:01:22,119
+importance sampling lowers it to zero point two five.
+
+18
+00:01:22,519 --> 00:01:30,581
+For peak repulsive force at five percent, P C A error is
+zero point one four nanonewtons, versus zero point three
+
+19
+00:01:30,581 --> 00:01:33,934
+four to zero point four four for interpolation.
+
+20
+00:01:33,934 --> 00:01:40,386
+Importance sampling also reduces adhesion error, to about
+zero point one eight nanonewtons.
+
+21
+00:01:40,786 --> 00:01:48,001
+Keeping five percent of samples reduces the estimated raw
+curve payload by about ninety five percent.
+
+22
+00:01:48,001 --> 00:01:50,359
+No single method wins everywhere:
+
+23
+00:01:50,359 --> 00:01:54,788
+spline is best at high retention, P C A at very low
+retention.
+
+24
+00:01:55,188 --> 00:02:00,282
+The same engine runs in the A F M TRIAD Workbench
+reconstruct workflow.
+
+25
+00:02:00,282 --> 00:02:03,798
+All four official expected outputs are delivered:
+
+26
+00:02:03,798 --> 00:02:12,044
+reconstructed force curves, a data size comparison, a
+reconstruction error comparison, and peak force and adhesion
+
+27
+00:02:12,044 --> 00:02:12,695
+accuracy.
+
+28
+00:02:13,095 --> 00:02:14,042
+Limitations.
+
+29
+00:02:14,042 --> 00:02:22,326
+This is offline subsampling only, with no instrument
+acquisition test, and payload savings are estimated.
+
+30
+00:02:22,326 --> 00:02:29,427
+Sharp peaks, missed adhesion dips and anomalous pixels cause
+extreme failures, shown here.
+
+31
+00:02:29,827 --> 00:02:39,439
+Code, figures and results are available at github dot com,
+slash d FRYX lab, slash A F M dash TRIAD.
+
+32
+00:02:39,439 --> 00:02:40,400
+Thank you.
+
