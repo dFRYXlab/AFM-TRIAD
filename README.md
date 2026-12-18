@@ -13,16 +13,17 @@
 |:---:|:---:|:---:|
 | [![2.10](presentation/figures/showcase_2_10_thermal_drift.png)](challenges/challenge-2.10/README.md) | [![1.12](presentation/figures/showcase_1_12_image_quality.png)](challenges/challenge-1.12/README.md) | [![1.14](presentation/figures/showcase_1_14_force_recovery.png)](challenges/challenge-1.14/README.md) |
 | *Thermal drift digital twin (synthetic)* | *Genuine features vs noise & artifacts (40 real scans)* | *Force-curve reconstruction (9 real NHF files)* |
-| **[Project page](challenges/challenge-2.10/README.md)**<br>[Poster](poster/TRIAD-Challenge-2.10-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) | **[Project page](challenges/challenge-1.12/README.md)**<br>[Poster](poster/TRIAD-Challenge-1.12-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) | **[Project page](challenges/challenge-1.14/README.md)**<br>[Poster](poster/TRIAD-Challenge-1.14-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
+| **[Project page](challenges/challenge-2.10/README.md)**<br>[▶ Video](https://youtu.be/JuloDFwLY3g) · [Poster](poster/TRIAD-Challenge-2.10-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) | **[Project page](challenges/challenge-1.12/README.md)**<br>[▶ Video](https://youtu.be/0kWmOFLpVaQ) · [Poster](poster/TRIAD-Challenge-1.12-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) | **[Project page](challenges/challenge-1.14/README.md)**<br>[▶ Video](https://youtu.be/1HghVSrwWOw) · [Poster](poster/TRIAD-Challenge-1.14-A0.pdf) · [Summary](docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
 
 All projects and materials: [challenges/README.md](challenges/README.md) · [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md)
 
-## Project materials — posters and summaries
+## Project materials — videos, posters and summaries
 
-Posters and summaries for each project. Full index: [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md).
+Videos, posters and summaries for each project. Full index: [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md).
 
 | | Challenge 2.10 — SIMULATE (synthetic) | Challenge 1.12 — ASSESS (real scans) | Challenge 1.14 — RECONSTRUCT (real force curves) |
 |---|---|---|---|
+| ▶ Video (YouTube) | [Watch](https://youtu.be/JuloDFwLY3g) | [Watch](https://youtu.be/0kWmOFLpVaQ) | [Watch](https://youtu.be/1HghVSrwWOw) |
 | A0 poster | [PDF](poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](poster/TRIAD-Challenge-2.10-A0.png) | [PDF](poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](poster/TRIAD-Challenge-1.12-A0.png) | [PDF](poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](poster/TRIAD-Challenge-1.14-A0.png) |
 | 2-page summary | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
 | Scientific contribution | [doc](challenges/challenge-2.10/docs/SCIENTIFIC-CONTRIBUTION.md) | [doc](challenges/challenge-1.12/docs/SCIENTIFIC-CONTRIBUTION.md) | [doc](challenges/challenge-1.14/docs/SCIENTIFIC-CONTRIBUTION.md) |

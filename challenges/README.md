@@ -12,6 +12,7 @@ Three independent projects. Click a project image or title to open its page; eac
 | Material | Link |
 |---|---|
 | Project page | [challenge-2.10/README.md](challenge-2.10/README.md) |
+| ▶ Video (YouTube) | [https://youtu.be/JuloDFwLY3g](https://youtu.be/JuloDFwLY3g) |
 | A0 poster | [PDF](../poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](../poster/TRIAD-Challenge-2.10-A0.png) |
 | 2-page summary | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) |
 | Figures · Notebook · Code | [figures](challenge-2.10/figures/) · [notebook](challenge-2.10/notebooks/walkthrough.ipynb) · [src](challenge-2.10/src/) |
@@ -24,6 +25,7 @@ Three independent projects. Click a project image or title to open its page; eac
 | Material | Link |
 |---|---|
 | Project page | [challenge-1.12/README.md](challenge-1.12/README.md) |
+| ▶ Video (YouTube) | [https://youtu.be/0kWmOFLpVaQ](https://youtu.be/0kWmOFLpVaQ) |
 | A0 poster | [PDF](../poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](../poster/TRIAD-Challenge-1.12-A0.png) |
 | 2-page summary | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) |
 | Figures · Notebook · Code | [figures](challenge-1.12/figures/) · [notebook](challenge-1.12/notebooks/walkthrough.ipynb) · [src](challenge-1.12/src/) |
@@ -36,6 +38,7 @@ Three independent projects. Click a project image or title to open its page; eac
 | Material | Link |
 |---|---|
 | Project page | [challenge-1.14/README.md](challenge-1.14/README.md) |
+| ▶ Video (YouTube) | [https://youtu.be/1HghVSrwWOw](https://youtu.be/1HghVSrwWOw) |
 | A0 poster | [PDF](../poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](../poster/TRIAD-Challenge-1.14-A0.png) |
 | 2-page summary | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
 | Figures · Notebook · Code | [figures](challenge-1.14/figures/) · [notebook](challenge-1.14/notebooks/force_curve_reconstruction_walkthrough.ipynb) · [src](challenge-1.14/src/) |

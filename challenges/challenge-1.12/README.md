@@ -7,7 +7,7 @@
 **Project:** Distinguishing Genuine Surface Features from Noise and Artifacts in Atomic Force Microscopy (module **ASSESS** in AFM TRIAD).
 **Status:** implemented, tested (48 tests) and evaluated on all 40 real experimental scans plus controlled corruptions; cohort-relative score, no verified quality labels.
 
-> **Project materials:** [Poster PDF](../../poster/TRIAD-Challenge-1.12-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.12-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
+> **Project materials:** [▶ Video (YouTube)](https://youtu.be/0kWmOFLpVaQ) · [Poster PDF](../../poster/TRIAD-Challenge-1.12-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.12-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 1.12 results showcase](../../presentation/figures/showcase_1_12_image_quality.png)
 
@@ -19,8 +19,13 @@ A real AFM image mixes genuine nanoscale surface texture with measurement noise 
 
 ## Project materials (Challenge 1.12)
 
+[![Watch the Challenge 1.12 video on YouTube](https://img.youtube.com/vi/0kWmOFLpVaQ/hqdefault.jpg)](https://youtu.be/0kWmOFLpVaQ)
+
+*▶ [Watch the Challenge 1.12 presentation video on YouTube](https://youtu.be/0kWmOFLpVaQ) (~2 min, synthetic narration voice).*
+
 | Deliverable | Link |
 |---|---|
+| ▶ Video (YouTube) | [https://youtu.be/0kWmOFLpVaQ](https://youtu.be/0kWmOFLpVaQ) |
 | A0 poster | [PDF](../../poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-1.12-A0.png) |
 | 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
 | Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |

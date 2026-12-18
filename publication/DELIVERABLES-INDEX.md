@@ -5,6 +5,7 @@ Each challenge is an **independent submission package**. Synthetic (2.10) and re
 
 | Deliverable | Challenge 2.10 — SIMULATE | Challenge 1.12 — ASSESS | Challenge 1.14 — RECONSTRUCT |
 |---|---|---|---|
+| ▶ Video (YouTube) | [https://youtu.be/JuloDFwLY3g](https://youtu.be/JuloDFwLY3g) | [https://youtu.be/0kWmOFLpVaQ](https://youtu.be/0kWmOFLpVaQ) | [https://youtu.be/1HghVSrwWOw](https://youtu.be/1HghVSrwWOw) |
 | A0 poster (PDF / PNG) | [PDF](../poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](../poster/TRIAD-Challenge-2.10-A0.png) | [PDF](../poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](../poster/TRIAD-Challenge-1.12-A0.png) | [PDF](../poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](../poster/TRIAD-Challenge-1.14-A0.png) |
 | A1 poster (original vector source) | [PDF](../presentation/posters/AFM-Thermal-Drift-2.10-A1.pdf) | [PDF](../presentation/posters/AFM-Image-Quality-1.12-A1.pdf) | [PDF](../presentation/posters/AFM-Force-Curve-1.14-A1.pdf) |
 | Project summary (2-page PDF / source) | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [MD](../challenges/challenge-2.10/submission/PROJECT_SUMMARY.md) | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [MD](../challenges/challenge-1.12/submission/PROJECT_SUMMARY.md) | [PDF](../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [MD](../challenges/challenge-1.14/submission/PROJECT_SUMMARY.md) |

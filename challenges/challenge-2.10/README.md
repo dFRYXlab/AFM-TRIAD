@@ -7,7 +7,7 @@
 **Project:** Modeling Time-Dependent Thermal Drift and Raster-Scan Distortion in Atomic Force Microscopy (module **SIMULATE** in AFM TRIAD).
 **Status:** implemented, tested (27 tests) and scientifically evaluated **within synthetic scope only**. All model parameters are **illustrative assumptions**; no experimental calibration is claimed.
 
-> **Project materials:** [Poster PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-2.10-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
+> **Project materials:** [▶ Video (YouTube)](https://youtu.be/JuloDFwLY3g) · [Poster PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-2.10-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 2.10 results showcase](../../presentation/figures/showcase_2_10_thermal_drift.png)
 
@@ -19,8 +19,13 @@ During an AFM scan the tip–sample separation drifts as the stage, sample holde
 
 ## Project materials (Challenge 2.10)
 
+[![Watch the Challenge 2.10 video on YouTube](https://img.youtube.com/vi/JuloDFwLY3g/hqdefault.jpg)](https://youtu.be/JuloDFwLY3g)
+
+*▶ [Watch the Challenge 2.10 presentation video on YouTube](https://youtu.be/JuloDFwLY3g) (~2 min, synthetic narration voice).*
+
 | Deliverable | Link |
 |---|---|
+| ▶ Video (YouTube) | [https://youtu.be/JuloDFwLY3g](https://youtu.be/JuloDFwLY3g) |
 | A0 poster | [PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-2.10-A0.png) |
 | 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
 | Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |

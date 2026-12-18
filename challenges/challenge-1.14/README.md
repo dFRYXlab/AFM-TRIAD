@@ -7,7 +7,7 @@
 **Project:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction (module **RECONSTRUCT** in AFM TRIAD).
 **Status:** implemented, tested (45 tests) and statistically evaluated on all 9 official WaveMode NMA files; **offline subsampling study only** — no instrument acquisition-speed claim.
 
-> **Project materials:** [Poster PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.14-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/force_curve_reconstruction_walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
+> **Project materials:** [▶ Video (YouTube)](https://youtu.be/1HghVSrwWOw) · [Poster PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.14-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/force_curve_reconstruction_walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 1.14 results showcase](../../presentation/figures/showcase_1_14_force_recovery.png)
 
@@ -17,8 +17,13 @@ High-speed WaveMode force spectroscopy generates large data cubes (here up to 26
 
 ## Project materials (Challenge 1.14)
 
+[![Watch the Challenge 1.14 video on YouTube](https://img.youtube.com/vi/1HghVSrwWOw/hqdefault.jpg)](https://youtu.be/1HghVSrwWOw)
+
+*▶ [Watch the Challenge 1.14 presentation video on YouTube](https://youtu.be/1HghVSrwWOw) (~2 min, synthetic narration voice).*
+
 | Deliverable | Link |
 |---|---|
+| ▶ Video (YouTube) | [https://youtu.be/1HghVSrwWOw](https://youtu.be/1HghVSrwWOw) |
 | A0 poster | [PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-1.14-A0.png) |
 | 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
 | Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
