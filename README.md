@@ -6,6 +6,20 @@
 
 *Representative verified outputs: synthetic thermal-drift distortion (2.10), a real AFM scan under controlled noise (1.12), and a held-out force curve reconstructed from 5% of samples (1.14). Each module is an independent study; the workbench integrates their validated engines.*
 
+## Submission packages — videos, posters, summaries
+
+Three independently usable submission packages. Full index: [publication/DELIVERABLES-INDEX.md](publication/DELIVERABLES-INDEX.md).
+
+| | Challenge 2.10 — SIMULATE (synthetic) | Challenge 1.12 — ASSESS (real scans) | Challenge 1.14 — RECONSTRUCT (real force curves) |
+|---|---|---|---|
+| ▶ Narrated video | [MP4](videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [subtitles](videos/challenge-2.10/subtitles.srt) | [MP4](videos/challenge-1.12/AFM-TRIAD-Challenge-1.12.mp4) · [subtitles](videos/challenge-1.12/subtitles.srt) | [MP4](videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [subtitles](videos/challenge-1.14/subtitles.srt) |
+| A0 poster | [PDF](poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](poster/TRIAD-Challenge-2.10-A0.png) | [PDF](poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](poster/TRIAD-Challenge-1.12-A0.png) | [PDF](poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](poster/TRIAD-Challenge-1.14-A0.png) |
+| 2-page summary | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) | [PDF](docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) |
+| Expected Output | [assessment](challenges/challenge-2.10/docs/EXPECTED-OUTPUT-ASSESSMENT.md) | [assessment](challenges/challenge-1.12/docs/EXPECTED-OUTPUT-ASSESSMENT.md) | [assessment](challenges/challenge-1.14/docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
+| Scientific contribution | [doc](challenges/challenge-2.10/docs/SCIENTIFIC-CONTRIBUTION.md) | [doc](challenges/challenge-1.12/docs/SCIENTIFIC-CONTRIBUTION.md) | [doc](challenges/challenge-1.14/docs/SCIENTIFIC-CONTRIBUTION.md) |
+
+Integrated A0 poster: [PDF](poster/TRIAD-Integrated-A0.pdf) · [PNG](poster/TRIAD-Integrated-A0.png). Video narration is synthetic text-to-speech (Windows SAPI), not a recording of the owner.
+
 ## What AFM TRIAD is
 
 AFM TRIAD contains three standalone scientific projects and an optional offline desktop workbench that runs them on one machine without Python, Node.js, an API key, or an internet connection. It is **not** a new scientific algorithm and **not** a fourth research project. Each challenge asks a different question, uses different data, and has its own limitations.
@@ -137,6 +151,15 @@ presentation/
 - **Workbench scope.** The interactive RECONSTRUCT NHF upload mode is a small-subset demonstration, not the full grouped study; in-app SIMULATE previews at 160×160 versus the standalone 256×256 scan. A genuine clean Windows VM/Sandbox test was **not tested**; portable acceptance used a restricted-PATH extracted-ZIP test instead.
 - **Raw datasets are not redistributed.** Redistribution permission is unestablished; the repository contains code, derived tables/figures and synthetic demo inputs only. Derived tables and figures are for hackathon research and user review; confirm rights before public redistribution.
 - **No official submission was performed by the agent.** Official forms, final video approval and eligibility/rights confirmation remain owner-only actions.
+
+## Claude contribution and attribution
+
+The scientific methods and frozen results in this repository predate the final production pass and are unchanged by it. AFM TRIAD does **not** call any LLM at runtime.
+On 18 December 2026 (≈11:00–11:30 ICT), **Claude Opus 5.5 (`claude-opus-5-5`)** running in the Claude desktop app (Claude Code, Windows 11) acted as production coordinator, with three parallel general-purpose subagents (same model) — one per challenge. Claude-assisted work in this pass:
+- narrated per-challenge videos (slides built from existing project figures, local Windows SAPI TTS, ffmpeg H.264/AAC), subtitles and ffprobe verification reports under [`videos/`](videos/);
+- Expected Output assessments and scientific-contribution documents derived from the existing requirement mappings and validation reports;
+- A0 poster exports scaled from the verified A1 posters ([`poster/`](poster/)), 2-page summary PDFs ([`docs/project-summaries/`](docs/project-summaries/)), and the [deliverables index](publication/DELIVERABLES-INDEX.md).
+Token usage and monetary cost were not accessible from the session and are not reported.
 
 ## References and acknowledgments
 

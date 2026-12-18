@@ -12,6 +12,18 @@ A real AFM image mixes genuine nanoscale surface texture with measurement noise 
 
 **Objective.** Build an interpretable quality assessment that scores every scan on a 0–100 scale, responds monotonically to controlled artifacts, exposes its component reasoning, and states exactly where it fails.
 
+## Submission package (Challenge 1.12)
+
+| Deliverable | Link |
+|---|---|
+| ▶ Narrated video (MP4, synthetic TTS voice) | [AFM-TRIAD-Challenge-1.12.mp4](../../videos/challenge-1.12/AFM-TRIAD-Challenge-1.12.mp4) · [subtitles](../../videos/challenge-1.12/subtitles.srt) · [narration](../../videos/challenge-1.12/narration.txt) |
+| A0 poster | [PDF](../../poster/TRIAD-Challenge-1.12-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-1.12-A0.png) |
+| 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-1.12-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
+| Expected Output assessment | [docs/EXPECTED-OUTPUT-ASSESSMENT.md](docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
+| Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
+| Figure gallery | [figures/](figures/) |
+
+
 ## 2. Proposed solution
 
 A transparent four-component score computed from multi-scale features of the trace–retrace average and difference:

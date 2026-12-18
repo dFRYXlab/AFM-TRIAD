@@ -12,6 +12,18 @@ During an AFM scan the tip–sample separation drifts as the stage, sample holde
 
 **Objective.** Build a transparent, runnable model that links a programmed stage-temperature schedule to internal thermal states, time-dependent X/Y/Z drift and distortion of one timed raster scan, and quantify how heating rate, hold duration and an unseen programme change the result.
 
+## Submission package (Challenge 2.10)
+
+| Deliverable | Link |
+|---|---|
+| ▶ Narrated video (MP4, synthetic TTS voice) | [AFM-TRIAD-Challenge-2.10.mp4](../../videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [subtitles](../../videos/challenge-2.10/subtitles.srt) · [narration](../../videos/challenge-2.10/narration.txt) |
+| A0 poster | [PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-2.10-A0.png) |
+| 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
+| Expected Output assessment | [docs/EXPECTED-OUTPUT-ASSESSMENT.md](docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
+| Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
+| Figure gallery | [figures/](figures/) |
+
+
 ## 2. Proposed solution
 
 A four-node coupled thermal RC network (stage, holder, scanner, ambient) is integrated analytically with matrix exponentials for piecewise-linear programmes. Nodal excess temperatures drive linear effective thermomechanics and relative displacement **d(t) = u_surface − u_tip** in X, Y and Z. Four virtual sample-holder sensors add stationary AR(1) readout noise. A deterministic 256×256 synthetic surface is sampled at pixel-centre timestamps during a trace-only raster scan: `z_dist(x,y) = z_ref(x − dx(t), y − dy(t)) + dz(t)`.

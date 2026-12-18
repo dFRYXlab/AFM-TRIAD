@@ -10,6 +10,18 @@
 
 High-speed WaveMode force spectroscopy generates large data cubes (here up to 262,144 curves × 612 samples per scan direction). Storing fewer samples per curve could reduce volume, but only if reconstruction preserves both the curve shape and the physical quantities extracted from it: **peak repulsive force** and **adhesion magnitude**. The question is how much data can be removed, which reconstruction method is appropriate, and where failures occur.
 
+## Submission package (Challenge 1.14)
+
+| Deliverable | Link |
+|---|---|
+| ▶ Narrated video (MP4, synthetic TTS voice) | [AFM-TRIAD-Challenge-1.14.mp4](../../videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [subtitles](../../videos/challenge-1.14/subtitles.srt) · [narration](../../videos/challenge-1.14/narration.txt) |
+| A0 poster | [PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-1.14-A0.png) |
+| 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
+| Expected Output assessment | [docs/EXPECTED-OUTPUT-ASSESSMENT.md](docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
+| Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
+| Figure gallery | [figures/](figures/) |
+
+
 ## 2. Proposed solution
 
 - **Data:** all 9 official Polymer WMNMA NHF files (4,947,850,798 bytes), 166–612 samples per wave period, two scan directions each. Calibrated WaveMode force is converted to nN from file metadata; no calibration constants were invented.
