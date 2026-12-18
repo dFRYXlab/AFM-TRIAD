@@ -7,7 +7,7 @@
 **Project:** Modeling Time-Dependent Thermal Drift and Raster-Scan Distortion in Atomic Force Microscopy (module **SIMULATE** in AFM TRIAD).
 **Status:** implemented, tested (27 tests) and scientifically evaluated **within synthetic scope only**. All model parameters are **illustrative assumptions**; no experimental calibration is claimed.
 
-> **Project materials:** [▶ Video](../../videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [Poster PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-2.10-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [Expected Output](docs/EXPECTED-OUTPUT-ASSESSMENT.md) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
+> **Project materials:** [Poster PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-2.10-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 2.10 results showcase](../../presentation/figures/showcase_2_10_thermal_drift.png)
 
@@ -17,17 +17,14 @@ During an AFM scan the tip–sample separation drifts as the stage, sample holde
 
 **Objective.** Build a transparent, runnable model that links a programmed stage-temperature schedule to internal thermal states, time-dependent X/Y/Z drift and distortion of one timed raster scan, and quantify how heating rate, hold duration and an unseen programme change the result.
 
-## Submission package (Challenge 2.10)
+## Project materials (Challenge 2.10)
 
 | Deliverable | Link |
 |---|---|
-| ▶ Narrated video (MP4, synthetic TTS voice) | [AFM-TRIAD-Challenge-2.10.mp4](../../videos/challenge-2.10/AFM-TRIAD-Challenge-2.10.mp4) · [subtitles](../../videos/challenge-2.10/subtitles.srt) · [narration](../../videos/challenge-2.10/narration.txt) |
 | A0 poster | [PDF](../../poster/TRIAD-Challenge-2.10-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-2.10-A0.png) |
 | 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-2.10-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
-| Expected Output assessment | [docs/EXPECTED-OUTPUT-ASSESSMENT.md](docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
 | Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
 | Figure gallery | [figures/](figures/) |
-
 
 ## 2. Proposed solution
 
@@ -89,9 +86,8 @@ Inputs: [`configs/model.json`](configs/model.json), [`configs/programmes/nominal
 
 - **A1 landscape poster:** [`AFM-Thermal-Drift-2.10-A1.pdf`](../../presentation/posters/AFM-Thermal-Drift-2.10-A1.pdf) · [PNG preview](../../presentation/posters/AFM-Thermal-Drift-2.10-A1_preview.png)
 - **Integrated poster and presentation:** [`presentation/PRESENTATION-INDEX.md`](../../presentation/PRESENTATION-INDEX.md) · [PPTX](../../presentation/AFM-TRIAD-Presentation.pptx) · [PDF](../../presentation/AFM-TRIAD-Presentation.pdf)
-- **Methodology:** [`docs/01_methodology.md`](docs/01_methodology.md) · **Assumptions/limitations:** [`docs/02_assumptions_and_limitations.md`](docs/02_assumptions_and_limitations.md) · **Requirements mapping:** [`docs/03_requirements_mapping.md`](docs/03_requirements_mapping.md) · **Validation report:** [`docs/04_validation_report.md`](docs/04_validation_report.md) · **Reproducibility:** [`docs/05_reproducibility.md`](docs/05_reproducibility.md)
+- **Methodology:** [`docs/01_methodology.md`](docs/01_methodology.md) · **Assumptions/limitations:** [`docs/02_assumptions_and_limitations.md`](docs/02_assumptions_and_limitations.md) · **Requirements mapping:**  · **Validation report:** [`docs/04_validation_report.md`](docs/04_validation_report.md) · **Reproducibility:** [`docs/05_reproducibility.md`](docs/05_reproducibility.md)
 - **Executed notebook:** [`notebooks/walkthrough.ipynb`](notebooks/walkthrough.ipynb)
-- **Submission drafts (not officially submitted):** [`PROJECT_SUMMARY.md`](submission/PROJECT_SUMMARY.md) · [`DEMO_SCRIPT_2MIN.md`](submission/DEMO_SCRIPT_2MIN.md) · [`SUBMISSION_CHECKLIST.md`](submission/SUBMISSION_CHECKLIST.md)
 - **Reproducible figure source:** [`presentation/source/make_figures.py`](../../presentation/source/make_figures.py) writes the new showcase, methodology diagram and annotated values JSON.
 
 ## 9. References and acknowledgments

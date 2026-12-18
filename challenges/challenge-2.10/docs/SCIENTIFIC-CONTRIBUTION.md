@@ -35,7 +35,6 @@ Linear lumped RC nodes with constant parameters; instantaneous linear thermomech
 |---|---|
 | Hold drift, rates, scan RMSE | [`PROJECT_SUMMARY.md` §Results](../submission/PROJECT_SUMMARY.md), [`results/`](../results/) |
 | Numerical validation, 27 tests | [`04_validation_report.md`](04_validation_report.md) |
-| Requirement status | [`EXPECTED-OUTPUT-ASSESSMENT.md`](EXPECTED-OUTPUT-ASSESSMENT.md), [`03_requirements_mapping.md`](03_requirements_mapping.md) |
 | Figures | [`figures/`](../figures/) |
 
 ## 8. Needed for experimental validation

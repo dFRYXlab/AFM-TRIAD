@@ -42,7 +42,7 @@ Includes an empirical Forward/Backward orientation audit (same orientation highe
 ## Evidence
 `results/real_scores.csv`, `results/corruption_summary.csv`, `results/corruption_summary_by_session.csv`,
 `results/detail_preservation.csv`, `results/metric_severity_correlation.csv`, `figures/fig01–fig08`, `docs/EVALUATION_REPORT.md`,
-`docs/LIMITATIONS.md`, `tests/` (48 tests per README), `docs/EXPECTED-OUTPUT-ASSESSMENT.md`.
+`docs/LIMITATIONS.md`, `tests/` (48 tests per README).
 
 ## Experimental validation still needed
 Expert-graded or blinded quality rankings; repeated scans with controlled tip wear / known tip state; physically induced artefacts

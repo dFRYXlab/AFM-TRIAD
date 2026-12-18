@@ -77,7 +77,6 @@ Inspection record source: `figures/VISUAL_INSPECTION_NOTES.json`. All nine final
 - **fig08_plateau_continued_drift:** Opened final fig08_plateau_continued_drift.png and preview. Direct right-margin labels fully visible; hold-change legend in (b) and rate legend/annotation in (c) readable.
 - **fig09_model_validation_and_limitations:** Opened final fig09_model_validation_and_limitations.png and preview. All 8 residual/tolerance rows pass; injection arrow/contours legible; limitations panel complete and explicit that validation is synthetic/numerical only.
 
-
 ## 7. Preview files for inspection
 
 Downscaled previews derived from the actual exported PNGs are stored in `results/figure_previews/` for audit and discussion; they are not deliverables and are not part of the figure manifest.

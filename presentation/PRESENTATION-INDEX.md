@@ -2,7 +2,7 @@
 
 **Repository:** https://github.com/dFRYXlab/AFM-TRIAD · **Release:** https://github.com/dFRYXlab/AFM-TRIAD/releases/tag/v1.0.0 · **Team:** dFRYX LAB / MTC · **Date:** 18 December 2026
 
-This index links every presentation asset added in the final scientific-communication pass. All displayed results are traceable to verified project outputs; see [PUBLICATION-QA.md](PUBLICATION-QA.md) for the verification record.
+This index links every presentation asset added in the final scientific-communication pass. All displayed results are traceable to verified project outputs; see  for the verification record.
 
 ## 1. Scientific posters (four A1 landscape, 841 × 594 mm, white, embedded Arial Regular/Bold)
 
@@ -65,11 +65,7 @@ Existing detailed challenge figures (27 scientific figures × PNG/TIFF/PDF/SVG) 
 | Challenge 1.14 reproduction | [challenges/challenge-1.14/README.md](../challenges/challenge-1.14/README.md) · [docs/REPRODUCIBILITY.md](../challenges/challenge-1.14/docs/REPRODUCIBILITY.md) |
 | Workbench usage and limitations | [workbench/afm-triad/README.md](../workbench/afm-triad/README.md) |
 
-## 6. Submission materials (drafts; official submission not performed)
-
-- Challenge 2.10: [PROJECT_SUMMARY.md](../challenges/challenge-2.10/submission/PROJECT_SUMMARY.md) · [DEMO_SCRIPT_2MIN.md](../challenges/challenge-2.10/submission/DEMO_SCRIPT_2MIN.md) · [SUBMISSION_CHECKLIST.md](../challenges/challenge-2.10/submission/SUBMISSION_CHECKLIST.md)
-- Challenge 1.12: [PROJECT_SUMMARY.md](../challenges/challenge-1.12/submission/PROJECT_SUMMARY.md) · [DEMO_SCRIPT_2MIN.md](../challenges/challenge-1.12/submission/DEMO_SCRIPT_2MIN.md) · [SUBMISSION_CHECKLIST.md](../challenges/challenge-1.12/submission/SUBMISSION_CHECKLIST.md)
-- Challenge 1.14: [PROJECT_SUMMARY.md](../challenges/challenge-1.14/submission/PROJECT_SUMMARY.md) · [DEMO_SCRIPT_2MIN.md](../challenges/challenge-1.14/submission/DEMO_SCRIPT_2MIN.md) · [SUBMISSION_CHECKLIST.md](../challenges/challenge-1.14/submission/SUBMISSION_CHECKLIST.md)
+## 6. Project summaries
 
 ## 7. Reproduce the presentation pass
 

@@ -1,8 +1,8 @@
-# Project Summary — Challenge 1.14 (1–2 page draft)
+# Project Summary — Challenge 1.14
 
 **Title:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction
 **Official challenge:** 1.14 Force Curve Reconstruction (Héctor Corte-León, Hans Gunstheimer, Nanosurf) — Microscopy Hackathon 3
-**Team role:** MTC / AFM TRIAD mission · **Status:** scientifically evaluated on all 9 official files; submission is a draft pending human review, video recording and official form submission.
+**Team role:** MTC / AFM TRIAD mission · **Status:** scientifically evaluated on all 9 official files.
 
 ## Background and research question
 High-speed WaveMode force spectroscopy produces very large data cubes (here up to 262,144 curves × 612 samples per scan direction). Storing fewer samples per curve could reduce data volume, but only if reconstruction preserves both curve shape and the physical quantities extracted from it. We asked: **how much data can be removed while preserving curve accuracy, peak repulsive force and adhesion magnitude, and does a lightweight learned model with training-derived importance sampling outperform conventional interpolation?**

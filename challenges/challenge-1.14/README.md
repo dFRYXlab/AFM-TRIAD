@@ -7,7 +7,7 @@
 **Project:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction (module **RECONSTRUCT** in AFM TRIAD).
 **Status:** implemented, tested (45 tests) and statistically evaluated on all 9 official WaveMode NMA files; **offline subsampling study only** — no instrument acquisition-speed claim.
 
-> **Project materials:** [▶ Video](../../videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [Poster PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.14-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [Expected Output](docs/EXPECTED-OUTPUT-ASSESSMENT.md) · [Figures](figures/) · [Notebook](notebooks/force_curve_reconstruction_walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
+> **Project materials:** [Poster PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [Poster PNG](../../poster/TRIAD-Challenge-1.14-A0.png) · [2-page summary](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [Figures](figures/) · [Notebook](notebooks/force_curve_reconstruction_walkthrough.ipynb) · [Code](src/) · [Docs](docs/)
 
 ![Challenge 1.14 results showcase](../../presentation/figures/showcase_1_14_force_recovery.png)
 
@@ -15,17 +15,14 @@
 
 High-speed WaveMode force spectroscopy generates large data cubes (here up to 262,144 curves × 612 samples per scan direction). Storing fewer samples per curve could reduce volume, but only if reconstruction preserves both the curve shape and the physical quantities extracted from it: **peak repulsive force** and **adhesion magnitude**. The question is how much data can be removed, which reconstruction method is appropriate, and where failures occur.
 
-## Submission package (Challenge 1.14)
+## Project materials (Challenge 1.14)
 
 | Deliverable | Link |
 |---|---|
-| ▶ Narrated video (MP4, synthetic TTS voice) | [AFM-TRIAD-Challenge-1.14.mp4](../../videos/challenge-1.14/AFM-TRIAD-Challenge-1.14.mp4) · [subtitles](../../videos/challenge-1.14/subtitles.srt) · [narration](../../videos/challenge-1.14/narration.txt) |
 | A0 poster | [PDF](../../poster/TRIAD-Challenge-1.14-A0.pdf) · [PNG](../../poster/TRIAD-Challenge-1.14-A0.png) |
 | 2-page project summary | [PDF](../../docs/project-summaries/AFM-TRIAD-Challenge-1.14-Project-Summary.pdf) · [source](submission/PROJECT_SUMMARY.md) |
-| Expected Output assessment | [docs/EXPECTED-OUTPUT-ASSESSMENT.md](docs/EXPECTED-OUTPUT-ASSESSMENT.md) |
 | Scientific contribution | [docs/SCIENTIFIC-CONTRIBUTION.md](docs/SCIENTIFIC-CONTRIBUTION.md) |
 | Figure gallery | [figures/](figures/) |
-
 
 ## 2. Proposed solution
 
@@ -91,15 +88,13 @@ The evaluation expects the 9 official NHF files in the project data directory do
 - **Worst-case curves fail** even when pooled mean error is small; a global pooled RMSE does not guarantee per-curve fidelity.
 - **Fixed experimental cohorts and folds:** the grouped hold-out prevents within-map leakage but does not establish cross-probe or cross-laboratory generalisation.
 - **Data reduction is a payload estimate** from retained int16 samples, not a full file-size or throughput benchmark.
-- No official submission was performed by the agent.
 
 ## 8. Poster, presentation and technical documents
 
 - **A1 landscape poster:** [`AFM-Force-Curve-1.14-A1.pdf`](../../presentation/posters/AFM-Force-Curve-1.14-A1.pdf) · [PNG preview](../../presentation/posters/AFM-Force-Curve-1.14-A1_preview.png)
 - **Integrated poster and presentation:** [`presentation/PRESENTATION-INDEX.md`](../../presentation/PRESENTATION-INDEX.md) · [PPTX](../../presentation/AFM-TRIAD-Presentation.pptx) · [PDF](../../presentation/AFM-TRIAD-Presentation.pdf)
-- **Technical docs:** [`docs/DATA_AUDIT.md`](docs/DATA_AUDIT.md) · [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/RESULTS.md`](docs/RESULTS.md) · [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md) · [`docs/REFERENCES.md`](docs/REFERENCES.md) · [`docs/REQUIREMENTS_MAPPING.md`](docs/REQUIREMENTS_MAPPING.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
+- **Technical docs:** [`docs/DATA_AUDIT.md`](docs/DATA_AUDIT.md) · [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/RESULTS.md`](docs/RESULTS.md) · [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md) · [`docs/REFERENCES.md`](docs/REFERENCES.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
 - **Executed notebook:** [`notebooks/force_curve_reconstruction_walkthrough.ipynb`](notebooks/force_curve_reconstruction_walkthrough.ipynb)
-- **Submission drafts (not officially submitted):** [`PROJECT_SUMMARY.md`](submission/PROJECT_SUMMARY.md) · [`DEMO_SCRIPT_2MIN.md`](submission/DEMO_SCRIPT_2MIN.md) · [`SUBMISSION_CHECKLIST.md`](submission/SUBMISSION_CHECKLIST.md)
 - **Reproducible figure source:** [`presentation/source/make_figures.py`](../../presentation/source/make_figures.py); existing source CSVs are in [`figures/source_data/`](figures/source_data/).
 
 ## 9. References and acknowledgments

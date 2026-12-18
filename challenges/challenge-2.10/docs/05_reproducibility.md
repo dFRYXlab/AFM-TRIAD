@@ -158,7 +158,7 @@ figures/
   FIGURE-VALIDATION-REPORT.md, PROVENANCE_MAP.csv, VISUAL_INSPECTION_NOTES.json, README.md
 docs/ (01_methodology.md .. 05_reproducibility.md)
 notebooks/ (walkthrough.ipynb, README.md)
-submission/ (PROJECT_SUMMARY.md, DEMO_SCRIPT_2MIN.md, SUBMISSION_CHECKLIST.md)
+submission/ (PROJECT_SUMMARY.md)
 ```
 
 All paths are relative to `G:\michack-afm\challenge-2.10\`; no files outside this directory are written by the project.

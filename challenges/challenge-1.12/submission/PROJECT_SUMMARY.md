@@ -1,4 +1,4 @@
-# PROJECT SUMMARY (poster draft)
+# PROJECT SUMMARY
 ## Distinguishing Genuine Surface Features from Noise and Artifacts in Atomic Force Microscopy
 **Challenge 1.12 — Data Quality** · Microscopy Hackathon 3 · team **MTC**
 
@@ -138,7 +138,7 @@ verified tip-degradation data.
 - Results: `results/` (13 CSV/JSON tables). Figures: `figures/` (8 figures × PNG/TIFF 600 DPI + PDF/SVG, captions, data, manifest,
   validation report **PASS**: 8/8 export checks, 33/33 numerical checks, visual inspection passed).
 - Tests: `python -m pytest tests -q` → **48 passed** (includes real-data smoke + end-to-end 1-scan pipeline; skip cleanly if data absent).
-- Docs: `docs/METHODOLOGY.md`, `DATA_AUDIT.md`, `EVALUATION_REPORT.md`, `LIMITATIONS.md`, `REQUIREMENT_COVERAGE.md`, `REPRODUCIBILITY.md`;
+- Docs: `docs/METHODOLOGY.md`, `DATA_AUDIT.md`, `EVALUATION_REPORT.md`, `LIMITATIONS.md`, `REPRODUCIBILITY.md`;
   executed notebook `notebooks/walkthrough.ipynb`.
 - References: Challenge 1.12 README (`execution-tracking/official/1.12_README.md`); dataset NHF files (`datasets/1.12/`, not
   redistributed); shared reader `afm_nhf_io` (NSFopen 2.5.1); scikit-image SSIM; NumPy/SciPy/Matplotlib.

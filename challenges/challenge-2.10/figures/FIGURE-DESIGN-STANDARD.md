@@ -91,4 +91,4 @@ Color choices are colorblind-friendly for categorical line series and consistent
 4. Fix layout/code issues, re-render, re-inspect, and re-run `scripts/validate_figures.py` so the report incorporates the inspection record.
 5. Only claim 600 dpi / vector compatibility from the actual programmatic checks and visual inspection recorded in the report—never by assumption.
 
-The actual first-pass issues and final clean status are documented in `figures/FIGURE-VALIDATION-REPORT.md` §6 and `docs/03_requirements_mapping.md` §3.
+The actual first-pass issues and final clean status are documented in `figures/FIGURE-VALIDATION-REPORT.md` §6.
