@@ -1,57 +1,90 @@
-# Challenge 1.14 — Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction
+# Challenge 1.14 — Force Curve Reconstruction: Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction
 
-**Official challenge:** 1.14 Force Curve Reconstruction (Héctor Corte-León, Hans Gunstheimer, Nanosurf), Microscopy Hackathon 3.
-**Scientific project title:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction.
-**Status:** IMPLEMENTED · TESTED · SCIENTIFICALLY EVALUATED on all 9 official NHF files (4,947,850,798 bytes) with grouped force-map hold-out · locally reproducible; **not** officially submitted and **not** tested on an AFM instrument for acquisition-speed savings.
+**Official challenge 1.14:** *Force Curve Reconstruction* (Héctor Corte-León and Hans Gunstheimer, Nanosurf) · Microscopy Hackathon 3.
+**Project:** Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction (module **RECONSTRUCT** in AFM TRIAD).
+**Status:** implemented, tested (45 tests) and statistically evaluated on all 9 official WaveMode NMA files; **offline subsampling study only** — no instrument acquisition-speed claim.
 
-## What was done
-We tested how much of each WaveMode NMA force curve can be removed while still reconstructing the curve and two curve-derived physical measurements: **peak repulsive force** (approach, including closest approach) and **adhesion magnitude** (pull-off minimum on retract). On all 9 official NHF files, held-out row bands of each force map were reconstructed from 50%, 25%, 10% and 5% of samples using:
-- **Baselines:** linear interpolation, PCHIP (shape-preserving), natural cubic spline.
-- **ML candidate:** low-rank ridge-PCA fitted on training curves only, with rank and ridge chosen on internal training-validation curves only.
-- **Two sampling masks:** uniform grid vs training-derived D-optimal importance mask (pivoted QR on the training PCA basis, endpoints anchored). No test-curve values ever select retained samples.
+![Challenge 1.14 results showcase](../../presentation/figures/showcase_1_14_force_recovery.png)
 
-**Scale of evidence:** 9 files × 2 scan directions × 4 band folds × 1,024 held-out test curves = **73,728 held-out curves per method × mask × fraction** (2,359,296 curve-method-mask evaluations including 100% reference rows excluded from the CSV; see metadata).
+## 1. Scientific problem
 
-## Headline results (actual pooled held-out values)
-| Condition | Method | Curve RMSE (nN) | Peak-force MAE (nN) | Adhesion MAE (nN) | Verdict |
-|---|---|---:|---:|---:|---|
-| 50% uniform | Cubic spline | 0.0235 | 0.0150 | 0.0106 | Interpolation excellent; PCA truncation plateau ~0.16 nN |
-| 25% uniform | Cubic spline | 0.0757 | 0.0497 | 0.0244 | Interpolation still best; PCA ~0.16 nN |
-| 10% uniform | Low-rank PCA | 0.1820 | 0.1112 | 0.1404 | Mixed vs cubic RMSE (0.1883); cubic better on physical measurements (0.0926 / 0.0562 nN) |
-| 5% uniform | Low-rank PCA | 0.3689 | 0.1426 | 0.4133 | PCA clearly better than interpolation for curve & peak force; adhesion not improved |
-| 5% importance | Low-rank PCA | **0.2470** | 0.1609 | **0.1775** | Best curve RMSE and adhesion; peak MAE slightly worse than PCA uniform (0.1426) |
-| 5% uniform | PCHIP / Linear / Cubic | 0.912 / 0.937 / 0.950 | 0.436 / 0.438 / 0.342 | 0.425 / 0.425 / 0.395 | Baseline methods miss sharp peaks and adhesion dips |
+High-speed WaveMode force spectroscopy generates large data cubes (here up to 262,144 curves × 612 samples per scan direction). Storing fewer samples per curve could reduce volume, but only if reconstruction preserves both the curve shape and the physical quantities extracted from it: **peak repulsive force** and **adhesion magnitude**. The question is how much data can be removed, which reconstruction method is appropriate, and where failures occur.
 
-- **Paired win rates on the same test curves:** at 5% uniform, PCA beats PCHIP on 92.15% of curves; PCA+importance beats PCA+uniform on 80.32% of curves at 5%, but only 21.28% at 10% and 0.01–0.19% at 25–50%. Importance sampling is a **low-fraction** lever, not a universal improvement.
-- **Data size:** retaining 50%, 25%, 10%, 5% of samples cuts raw int16 curve payload by 50%, ~75%, ~90%, ~95% (PCA model overhead ≤ ~43 kB per model changes totals by <0.1%). For example, file F03: 641.7 MB raw curve payload → 64.0 MB at 10% or 32.5 MB at 5% (plus ~34–42 kB PCA model).
-- **Failure cases are real:** worst held-out pixels are often anomalous/oscillatory curves; a 2.95 nN adhesion error can occur with a PCHIP curve whose global RMSE is only 1.04 nN (Fig. 6c). Mean metrics hide these outliers; worst-case tables and figures are included.
+## 2. Proposed solution
 
-## Reproduce
+- **Data:** all 9 official Polymer WMNMA NHF files (4,947,850,798 bytes), 166–612 samples per wave period, two scan directions each. Calibrated WaveMode force is converted to nN from file metadata; no calibration constants were invented.
+- **Grouped leakage-free evaluation:** each force map is split into four contiguous row bands. One band is held out; three bands supply PCA-training and validation curves. Across 9 files × 2 directions × 4 folds, every method/mask/fraction is scored on **73,728 held-out curves**.
+- **Retained fractions:** 50%, 25%, 10%, 5% of samples per curve plus 100% identity.
+- **Methods:** linear interpolation, PCHIP, natural cubic spline, and low-rank ridge-PCA (rank chosen from {4,8,12,16}; ridge from {1e-6,1e-4,1e-2,1e-1} on training-only validation curves).
+- **Sampling masks:** (i) uniform grid including endpoints; (ii) training-derived D-optimal importance mask from pivoted QR of the training PCA basis. Test-curve values never select samples.
+
+![Challenge 1.14 methodology](../../presentation/figures/methodology_1_14.png)
+
+## 3. Representative actual results
+
+Pooled held-out means across all strata (`results/summary_method.csv`; n = 73,728 curves per row):
+
+| Retained samples | Method / mask | RMSE (nN) | nRMSE (%) | Peak-force MAE (nN) | Adhesion MAE (nN) |
+|---|---|---|---|---|---|
+| **5%** | Ridge-PCA, uniform | **0.369** | 2.32 | **0.143** | 0.413 |
+| **5%** | Ridge-PCA, importance | **0.247** | 1.64 | 0.161 | **0.177** |
+| **5%** | PCHIP, uniform | 0.912 | 6.31 | 0.436 | 0.425 |
+| **5%** | Cubic spline, uniform | 0.950 | 6.43 | 0.342 | 0.395 |
+| **10%** | Ridge-PCA, uniform | **0.182** | 1.24 | 0.111 | 0.140 |
+| **10%** | Cubic spline, uniform | 0.188 | 1.73 | **0.093** | **0.056** |
+| **25%** | Ridge-PCA, uniform | 0.162 | 0.96 | 0.107 | 0.126 |
+| **25%** | Cubic spline, uniform | **0.0757** | 0.51 | **0.050** | **0.024** |
+
+- At aggressive retention (5–10%), ridge-PCA clearly reduces curve RMSE; training-derived importance sampling further improves curve and adhesion accuracy at 5%.
+- Cubic splines are better for physical measurements (peak force and adhesion) from 10% onward and achieve the lowest RMSE from 25% onward.
+- Importance sampling is **not** uniformly helpful: cubic splines with importance weights have RMSE 3.57 nN at 5%.
+- **Data reduction:** retaining 5%, 10%, 25% or 50% of samples corresponds to about **95.0%, 90.0%, 75.0% or 50.0%** raw int16 payload reduction (sample-count estimate).
+
+## 4. Additional scientific results
+
+- Representative original vs reconstructed curves at 25.3%, 10.2% and 4.8% retained samples are in [`figures/Fig02_force_curves.png`](figures/Fig02_force_curves.png) with source data [`figures/source_data/Fig02_force_curves.csv`](figures/source_data/Fig02_force_curves.csv).
+- Curve reconstruction error vs fraction: [`figures/Fig03_error_vs_fraction.png`](figures/Fig03_error_vs_fraction.png); measurement accuracy: [`figures/Fig04_measurement_accuracy.png`](figures/Fig04_measurement_accuracy.png); baseline bars at 5%: [`figures/Fig05_baseline_comparison.png`](figures/Fig05_baseline_comparison.png).
+- **Failure cases:** worst-RMSE held-out curve at 5% (PCA, uniform, file F03) has RMSE **7.03 nN**, much larger than the pooled mean. Sparse peak locations, sharp adhesion minima and ring-down regions can be badly reconstructed. Source data: [`figures/source_data/Fig06_failure_cases.csv`](figures/source_data/Fig06_failure_cases.csv), all 1,152 stored cases in [`results/failure_cases.csv`](results/failure_cases.csv).
+- Per-file, per-stratum and paired comparison tables are in [`results/`](results/): `summary_by_file.csv`, `paired_comparisons.csv`, `eval_strata.csv`, `failure_cases.csv`, `data_size.csv`.
+
+## 5. Validation
+
+- **45 automated tests passed** (`python -m pytest tests -q`; final log 45 passed in 5.67 s).
+- **All 9 official files** audited for shape, calibration metadata, approach/retract splitting and retained sample counts (`results/eval_metadata.json`, `docs/DATA_AUDIT.md`).
+- **Leakage-free protocol:** grouped row-band hold-out; PCA basis, hyperparameters and importance masks are derived only from training bands; test curves never enter selection.
+- **Metric consistency:** identical peak-force and adhesion definitions for original and reconstructed curves; pooled means, standard deviations, stratum standard errors and Fisher-z correlations are stored in `results/summary_method.csv`.
+- **Poster and presentation consistency:** the displayed numbers were read from the same frozen tables; no algorithm or parameter was changed for presentation.
+
+## 6. Reproduction
+
 ```powershell
-# Windows PowerShell, from this folder
-$py = "G:\michack-afm\.venv\Scripts\python.exe"
-& $py -m pytest tests -q                    # unit + real-data tests
-& $py run.py --describe                     # calibrated metadata of available NHF files
-& $py run.py --all                          # evaluation + figures + result tables
-& $py run.py --figures-only                 # regenerate figures from results/
-& $py scripts/validate_figures.py           # 600 dpi / vector / manifest / numeric checks
+cd challenges\challenge-1.14
+..\..\.venv\Scripts\python.exe -m pip install -r requirements.txt
+..\..\.venv\Scripts\python.exe run.py --describe
+..\..\.venv\Scripts\python.exe -m pytest tests -q
+..\..\.venv\Scripts\python.exe run.py --all
 ```
-Requirements: Python 3.11, pinned packages in `requirements.txt`; shared reader `../shared-tools/afm_nhf_io` (install with `pip install -e ../shared-tools/afm_nhf_io`). Set `data_dir` in `configs/experiment.json` or pass `--data-dir` to point at your own official NHF file folder. The evaluation is deterministic and caches per-file results under `results/raw/` (`--no-resume` recomputes).
 
-## Dataset access
-Official Drive folders linked from the challenge README: `https://drive.google.com/drive/folders/1unetbnQ4xjkuG20zNpOVhn8xD7q-akBs` → shared folder shown as "Polzmer WMNMA". Downloaded inventory verified: 9 NHF files, 54.9–686.1 MB each, total **4,947,850,798 bytes** (4.948 GB). Raw data are not redistributed here; access instructions only. See `docs/DATA_AUDIT.md` and `../execution-tracking/ELIGIBILITY_AND_RIGHTS.md`.
+The evaluation expects the 9 official NHF files in the project data directory documented in [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md); raw files are not included. Entry point: [`run.py`](run.py); source: [`src/force_recon/`](src/force_recon/); configs: [`configs/`](configs/).
 
-## Folder map
-- `src/force_recon/` — engine: `data.py`, `sampling.py`, `models.py`, `metrics.py`, `evaluate.py`, `pipeline.py`, `figures.py`
-- `run.py` — reproduction entry point
-- `configs/experiment.json` — frozen protocol
-- `tests/` — 45 unit/integration tests (see `docs/REPRODUCIBILITY.md`)
-- `results/` — actual tables (`summary_method.csv`, `summary_by_file.csv`, `paired_comparisons.csv`, `data_size.csv`, `pca_hyperparameters.csv`, `failure_cases.csv`, `eval_metadata.json`, `figure_validation.json`)
-- `figures/` — 6 scientific figures in PNG/TIFF (600 dpi) + PDF/SVG + source data + captions/manifest/design/data dictionary/validation report
-- `docs/` — data audit, methodology, results, limitations, requirement coverage, reproducibility, references
-- `notebooks/` — executed walkthrough notebook
-- `submission/` — 1–2 page summary draft, 2-minute demo script, submission readiness checklist
-- `scripts/validate_figures.py` — figure QA/validation and manifest generator
+## 7. Limitations and assumptions
 
-## Limitations in one view
-All nine files were processed, with 8,192 training curves and 1,024 held-out test curves per file-direction-fold (bands contiguous, no leakage). Different files use different sampling rates/probes/calibration; PCA is fitted per file and cannot be transferred across sampling grids without normalization. Force is the calibrated WaveMode NMA interaction force (`interaction × sensitivity × spring constant`), not an independent quasi-static force measurement. This is an **offline subsampling** experiment: it estimates payload reduction and reconstruction accuracy, not measured instrument acquisition-time savings. Raw data redistribution is not established. Full list: `docs/LIMITATIONS_AND_ASSUMPTIONS.md`.
+- **Offline subsampling only:** acquisition speed-up or instrument memory savings were not tested on an AFM.
+- **Calibrated WaveMode interaction force** is not independent quasi-static force spectroscopy; conclusions apply to this calibrated signal.
+- **Worst-case curves fail** even when pooled mean error is small; a global pooled RMSE does not guarantee per-curve fidelity.
+- **Fixed experimental cohorts and folds:** the grouped hold-out prevents within-map leakage but does not establish cross-probe or cross-laboratory generalisation.
+- **Data reduction is a payload estimate** from retained int16 samples, not a full file-size or throughput benchmark.
+- No official submission was performed by the agent.
+
+## 8. Poster, presentation and technical documents
+
+- **A1 landscape poster:** [`AFM-Force-Curve-1.14-A1.pdf`](../../presentation/posters/AFM-Force-Curve-1.14-A1.pdf) · [PNG preview](../../presentation/posters/AFM-Force-Curve-1.14-A1_preview.png)
+- **Integrated poster and presentation:** [`presentation/PRESENTATION-INDEX.md`](../../presentation/PRESENTATION-INDEX.md) · [PPTX](../../presentation/AFM-TRIAD-Presentation.pptx) · [PDF](../../presentation/AFM-TRIAD-Presentation.pdf)
+- **Technical docs:** [`docs/DATA_AUDIT.md`](docs/DATA_AUDIT.md) · [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) · [`docs/RESULTS.md`](docs/RESULTS.md) · [`docs/LIMITATIONS_AND_ASSUMPTIONS.md`](docs/LIMITATIONS_AND_ASSUMPTIONS.md) · [`docs/REFERENCES.md`](docs/REFERENCES.md) · [`docs/REQUIREMENTS_MAPPING.md`](docs/REQUIREMENTS_MAPPING.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
+- **Executed notebook:** [`notebooks/force_curve_reconstruction_walkthrough.ipynb`](notebooks/force_curve_reconstruction_walkthrough.ipynb)
+- **Submission drafts (not officially submitted):** [`PROJECT_SUMMARY.md`](submission/PROJECT_SUMMARY.md) · [`DEMO_SCRIPT_2MIN.md`](submission/DEMO_SCRIPT_2MIN.md) · [`SUBMISSION_CHECKLIST.md`](submission/SUBMISSION_CHECKLIST.md)
+- **Reproducible figure source:** [`presentation/source/make_figures.py`](../../presentation/source/make_figures.py); existing source CSVs are in [`figures/source_data/`](figures/source_data/).
+
+## 9. References and acknowledgments
+
+Héctor Corte-León and Hans Gunstheimer (Nanosurf), *Challenge 1.14: Force Curve Reconstruction*, Microscopy Hackathon 3 (2026). Official challenge repository: KalininGroup/2026_ML_for_Microscopy (MIT repository). Methods: Fritsch & Carlson (1980) PCHIP; Jolliffe (2002) PCA; Golub & Van Loan (2013) matrix computations. Reader verification: NSFopen 2.5.1 and Nanosurf Python 2.0.7. With thanks to the hackathon organisers, challenge proposers and open-source contributors.

@@ -1,69 +1,145 @@
-# AFM TRIAD — Integrated Workbench for Thermal Drift Simulation, Image Quality Assessment, and Force-Curve Reconstruction
+# AFM TRIAD
 
-**Microscopy Hackathon 3 · dFRYX LAB · Version 1.0.0 (18 December 2026)**
+**Three independent AFM research studies and one local offline workbench for Microscopy Hackathon 3.** dFRYX LAB · MTC workstream · Version 1.0.0 · 18 December 2026.
 
-This repository contains three independent scientific projects for Microscopy Hackathon 3 Challenges **2.10**, **1.12** and **1.14**, plus **AFM TRIAD**, a local offline scientific workbench that reuses their validated engines in one application. The platform is not a fourth research project and has no platform-level scientific poster.
+![AFM TRIAD representative results from all three challenges](presentation/figures/overview_triad.png)
 
-> **Status:** independently implemented, tested, and scientifically evaluated within the stated scopes. **Official submission and final video recording have not been performed** — they are owner-only actions. Raw NHF datasets are not redistributed here; see Dataset access below.
+*Representative verified outputs: synthetic thermal-drift distortion (2.10), a real AFM scan under controlled noise (1.12), and a held-out force curve reconstructed from 5% of samples (1.14). Each module is an independent study; the workbench integrates their validated engines.*
 
-## Projects
+## What AFM TRIAD is
 
-| Challenge | Presentation title | Key evidence | Folder |
-|---|---|---|---|
-| 2.10 Thermal drift | **Modeling Time-Dependent Thermal Drift and Raster-Scan Distortion in Atomic Force Microscopy** | Four-node RC digital twin, 4 virtual sensors, timed 256×256 raster distortion, held-out programme and sweeps; 27 tests; 9 figures × PNG/TIFF/PDF/SVG; A0 poster | [`challenges/challenge-2.10`](challenges/challenge-2.10) |
-| 1.12 Data quality | **Distinguishing Genuine Surface Features from Noise and Artifacts in Atomic Force Microscopy** | Interpretable score Q (0–100) from 40 real silicon NHF scans and 1,480 controlled corruptions; 48 tests; 8 figures; A0 poster | [`challenges/challenge-1.12`](challenges/challenge-1.12) |
-| 1.14 Force-curve reconstruction | **Evaluating Measurement Preservation in Undersampled AFM Force-Curve Reconstruction** | All 9 official WaveMode NMA files; 73,728 held-out curves per condition; linear/PCHIP/cubic vs ridge-PCA; uniform vs training-derived importance sampling; 45 tests; 6 figures; A0 poster | [`challenges/challenge-1.14`](challenges/challenge-1.14) |
-| Integrated platform | **AFM TRIAD — An Integrated Workbench for Thermal Drift Simulation, Image Quality Assessment, and Force-Curve Reconstruction** | SIMULATE · ASSESS · RECONSTRUCT modules; offline local workbench; portable Windows x64 ZIP; acceptance suite 43/43 PASS; Environment A/B comparative execution report | [`workbench/afm-triad`](workbench/afm-triad) |
+AFM TRIAD contains three standalone scientific projects and an optional offline desktop workbench that runs them on one machine without Python, Node.js, an API key, or an internet connection. It is **not** a new scientific algorithm and **not** a fourth research project. Each challenge asks a different question, uses different data, and has its own limitations.
 
-## Headline results
-- **2.10 (synthetic, assumed illustrative parameters):** nominal peak drift |dx| = 0.214 µm, |dy| = 0.164 µm, |dz| = 166.99 nm; vertical drift still grows **+56.81 nm** during the flat 300 s hold; held-out programme peak |dx| = 0.2695 µm; numerical validation passes (DOP853 vs matrix-exponential max |ΔT| 1.84e-9 °C; zero excitation 0.0; injection recovery within tolerance; 27 tests).
-- **1.12 (real silicon AFM, no verified quality labels):** cohort median Q = **75.53** (range 64.09–79.25). All six corruption families reduce Q at maximum severity for 40/40 scans; heavy blur (σ = 8 px) lowers median Detail 74.9→15.4 and Q to 46.6. Documented failures: mild blur σ≤1.5 px raises Q; mild shared stripes are not penalised; flat clean scans score lower. Not a verified tip-degradation detector.
-- **1.14 (offline subsampling):** at 5% retained samples PCA RMSE 0.369 nN (uniform) or 0.247 nN (training-derived importance) vs 0.912 nN PCHIP and 0.950 nN cubic; at 10% uniform PCA 0.182 vs cubic 0.188 nN, but cubic better for peak/adhesion measurements; at ≥25% uniform cubic spline wins. Estimated raw int16 payload reduction ~90–95%; not an instrument speed-up claim.
-- **Workbench:** portable ZIP 90.2 MB; extracted acceptance **43/43 PASS**; Environment A (Python launcher) and Environment B (frozen portable extracted to path with spaces, restricted PATH) produced identical numerical outputs for all modules.
+| Module | Official challenge | Independent scientific question | Data | Poster |
+|---|---|---|---|---|
+| **SIMULATE** | **2.10** — *When Heat Bends the Image: A Digital Twin of Thermal Drift in Atomic Force Microscopy* (D. Alikin, Univ. Aveiro) | How do lagging internal thermal states distort an AFM image during a timed raster scan? | Synthetic four-node RC digital twin; illustrative, uncalibrated parameters | [A1 poster](presentation/posters/AFM-Thermal-Drift-2.10-A1.pdf) |
+| **ASSESS** | **1.12** — *Data Quality* (H. Corte-León & H. Gunstheimer, Nanosurf) | Can genuine surface detail be separated from noise and artifacts without quality labels? | 40 real silicon Nanosurf NHF scans + 1,480 controlled corruptions | [A1 poster](presentation/posters/AFM-Image-Quality-1.12-A1.pdf) |
+| **RECONSTRUCT** | **1.14** — *Force Curve Reconstruction* (H. Corte-León & H. Gunstheimer, Nanosurf) | How much curve data can be removed while preserving curve shape, peak force and adhesion? | All 9 official WaveMode NMA NHF files; offline subsampling | [A1 poster](presentation/posters/AFM-Force-Curve-1.14-A1.pdf) |
+| **Workbench** | Integrated platform (conditional) | Can the three validated engines run reproducibly in one offline local application? | Synthetic demo inputs + user-authorised NHF uploads | [Integrated A1 poster](presentation/posters/AFM-TRIAD-Integrated-A1.pdf) |
+
+## Representative results
+
+### Challenge 2.10 — Thermal drift and raster-scan distortion (synthetic)
+
+![Challenge 2.10 results showcase](presentation/figures/showcase_2_10_thermal_drift.png)
+
+A four-node coupled thermal RC digital twin drives X/Y/Z drift and a timed 256×256 raster scan of a synthetic 4×4 µm surface. In the nominal run (25→37 °C at 3 °C/min, 300 s hold), peak drift is **|dx| = 0.214 µm, |dy| = 0.164 µm and |dz| = 166.99 nm**. The programmed stage temperature is flat during the hold, yet vertical drift grows **+56.81 nm** as internal nodes keep warming (holder 30.52→34.84 °C). The distorted scan has **RMSE 74.7 nm** and mean bias **+70.9 nm** relative to the reference. A separate held-out programme produces larger drift and image error. *All parameters are illustrative assumptions; no experimental calibration is claimed.* [Full challenge README](challenges/challenge-2.10/README.md)
+
+### Challenge 1.12 — Genuine features versus noise and artifacts (real scans)
+
+![Challenge 1.12 results showcase](presentation/figures/showcase_1_12_image_quality.png)
+
+An interpretable 0–100 score, **Q = 100·(D/100)^0.40·(N/100)^0.20·(L/100)^0.15·(C/100)^0.65**, combines detail, noise, line/artifact and consistency components with cohort-median calibration only. Across 40 real silicon scans the median is **Q = 75.53** (range 64.09–79.25). All six controlled corruption families reduce median Q at maximum severity for **40/40 scans**; heavy blur (σ = 8 px) lowers Q from 75.53 to 46.65. Disclosed failure modes: mild blur (σ ≤ 1.5 px) can raise Q above clean, mild shared stripes are under-penalised, and flat clean scans score lower. *The score is cohort-relative, not a verified tip-degradation detector.* [Full challenge README](challenges/challenge-1.12/README.md)
+
+### Challenge 1.14 — Measurement preservation in undersampled force-curve reconstruction (offline)
+
+![Challenge 1.14 results showcase](presentation/figures/showcase_1_14_force_recovery.png)
+
+All 9 official WaveMode NMA files were evaluated with grouped row-band hold-out: **73,728 held-out curves per method/mask/fraction condition**. At 5% retained samples, low-rank ridge-PCA reaches **RMSE 0.369 nN** (uniform mask) or **0.247 nN** (training-derived importance mask), versus **0.912 nN** for PCHIP and **0.950 nN** for cubic splines. At 10%, uniform PCA RMSE (0.182 nN) is slightly lower than cubic (0.188 nN), but cubic splines are better for peak repulsive force (0.093 vs 0.111 nN MAE) and adhesion magnitude (0.056 vs 0.140 nN MAE); from 25% onward uniform cubic splines achieve the lowest RMSE (0.0757 nN). The sample-count estimate suggests roughly **90–95% raw int16 payload reduction** at 5–10% retention. *This is an offline study, not an instrument acquisition-speed claim.* [Full challenge README](challenges/challenge-1.14/README.md)
+
+## Key scientific findings
+
+- **A flat thermal programme does not mean a stable image.** Finite thermal resistance and capacitance keep internal AFM states evolving after the programmed plateau is reached; the resulting drift depends on when each pixel is acquired.
+- **Whole-scan quality assessment needs complementary penalties.** Detail and consistency preserve genuine texture while noise and line-artifact terms catch distinct corruption families, but mild smoothing and weak shared stripes remain hard cases without external labels.
+- **Reconstruction method must follow the measurement objective.** Ridge-PCA is strongest for curve shape at 5–10% retention; splines better preserve peak force and adhesion at moderate retention, and worst-case curves can still fail badly.
+- **Scientific figures must keep provenance and scope visible.** Synthetic data (2.10), real scans (1.12) and offline force-curve subsampling (1.14) are labelled separately throughout the repository; the workbench does not turn them into one pipeline.
+
+## Methodology overview
+
+| Challenge 2.10 — SIMULATE | Challenge 1.12 — ASSESS | Challenge 1.14 — RECONSTRUCT |
+|---|---|---|
+| ![2.10 methodology](presentation/figures/methodology_2_10.png) | ![1.12 methodology](presentation/figures/methodology_1_12.png) | ![1.14 methodology](presentation/figures/methodology_1_14.png) |
+
+Each diagram follows **Input → scientific model → processing → output → validation**. Parameters, equations and implementation details are in each challenge's `docs/` and `configs/`.
+
+## Validation and reproducibility
+
+| Check | Result | Evidence |
+|---|---|---|
+| Challenge 2.10 automated tests | **27 passed** | `challenges/challenge-2.10/tests/`; numerical cross-check vs independent ODE solver |
+| Challenge 1.12 automated tests | **48 passed** | `challenges/challenge-1.12/tests/`; 40 real scans, 1,480 corruptions |
+| Challenge 1.14 automated tests | **45 passed** | `challenges/challenge-1.14/tests/`; 9 files, grouped folds |
+| Portable workbench acceptance | **43/43 PASS** on the final ZIP extracted to a fresh path with spaces, restricted PATH, loopback-only | [Acceptance report](reports/TRIAD-PORTABLE-ACCEPTANCE-REPORT.md) |
+| Environment A (Python launcher) vs B (frozen portable exe) | 18/18 benchmark runs OK; numerically identical outputs across modules | [Environment comparison CSV](reports/TRIAD-ENVIRONMENT-COMPARISON.csv) |
+| Workbench execution report | 5-page report with actual runs, timings, logs and exports | [PDF](reports/TRIAD-WORKBENCH-EXECUTION-REPORT.pdf) · [Markdown](reports/TRIAD-WORKBENCH-EXECUTION-REPORT.md) |
+| Scientific consistency review | Scope, units, labels and numbers checked against source outputs | [Consistency report](reports/TRIAD-SCIENTIFIC-CONSISTENCY-REPORT.md) |
+| Final presentation figure QA | `make_figures.py` regenerates all figures and writes annotated values to `presentation/figures/source_data/showcase_values.json`; poster preflight PASS on all four A1 PDFs | `presentation/figures/source_data/`, [poster preflight](presentation/posters/preflight.json) |
+
+**What was not tested:** a genuine clean Windows VM/Sandbox run (no Sandbox/VM available without elevation; the restricted-PATH portable test is separate evidence), physical plotter proofs of posters, live voiceover recording, and instrument acquisition-speed gains.
 
 ## Quick start
-### Use the portable workbench (Windows x64)
-Download `AFM-TRIAD-Windows-x64-Portable.zip` from the GitHub Release. Extract to any writable folder (paths with spaces supported) and double-click `AFM-TRIAD.exe`. No Python/Node.js installation, API key, or internet connection is needed. Close cleanly via **About & limitations → Quit AFM TRIAD**. Bundled demo inputs are **synthetic** and labelled non-experimental; load your own authorized Nanosurf `.nhf` files in ASSESS / RECONSTRUCT.
+
+### Portable workbench (Windows x64)
+
+1. Download `AFM-TRIAD-Windows-x64-Portable.zip` from the [v1.0.0 GitHub Release](https://github.com/dFRYXlab/AFM-TRIAD/releases/tag/v1.0.0).
+2. Extract to any writable folder and run `AFM-TRIAD.exe`. No Python, Node.js, API key, or internet connection is required; the local server binds to loopback only.
+3. Close cleanly through **About & limitations → Quit AFM TRIAD**. Bundled demo inputs are **synthetic**; load your own authorised Nanosurf `.nhf` files in ASSESS and RECONSTRUCT.
 
 ### Run from source (Python 3.11)
+
 ```powershell
-# workspace layout expected: shared-tools/afm_nhf_io next to challenges/ and workbench/
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip install -e .\shared-tools\afm_nhf_io
-# Challenge entry points (each folder has its own pinned requirements.txt and README):
+# Challenges
 cd challenges\challenge-2.10; ..\..\.venv\Scripts\python.exe run.py --all
 cd ..\challenge-1.12; ..\..\.venv\Scripts\python.exe run.py --all
 cd ..\challenge-1.14; ..\..\.venv\Scripts\python.exe run.py --all
-cd ..\..\workbench\afm-triad; ..\..\.venv\Scripts\python.exe launcher.py   # local UI on 127.0.0.1
+# Workbench from source
+cd ..\..\workbench\afm-triad; ..\..\.venv\Scripts\python.exe launcher.py
+# Presentation assets
+cd ..\..; .\.venv\Scripts\python.exe presentation\source\make_figures.py
+.\.venv\Scripts\python.exe presentation\source\make_posters.py
+.\.venv\Scripts\python.exe presentation\source\make_deck.py
 ```
-Each challenge README gives exact commands, dataset placement, reproduction steps, tests, and limitations.
 
-## Dataset access and attribution
-Official challenge data are linked from the organizers' repository `KalininGroup/2026_ML_for_Microscopy` (MIT-licensed repository). Datasets used in this work:
-- Challenge 1.12 "Roughness silicon": Google Drive folder `1ALy8IA1uBxepjo69RjkSTxgJgrN24MXO` — 40 NHF files, 902,502,480 bytes (0.903 GB).
-- Challenge 1.14 "Polymer WMNMA": Google Drive folder `1unetbnQ4xjkuG20zNpOVhn8xD7q-akBs` — 9 NHF files, 4,947,850,798 bytes (4.948 GB).
-- Challenge 2.10 uses synthetic inputs generated by the project (no external dataset).
+Raw NHF datasets are not included in this repository. Challenge 1.12 and 1.14 expect the official data downloaded separately; see each challenge README and [NOTICE.md](NOTICE.md).
 
-**Raw NHF files are not included in this repository or the portable release** (dataset redistribution permission is not established; no raw-data rights are claimed). Download them from the official challenge folders above. Third-party readers: NSFopen 2.5.1 and Nanosurf Python 2.0.7 were used locally for verification; please check their licences for your use.
+## Posters and presentation materials
 
-## Repository map
-- `challenges/challenge-2.10`, `challenges/challenge-1.12`, `challenges/challenge-1.14` — standalone source, configs, tests, docs, results tables, figures (600 dpi PNG/PDF; high-resolution TIFFs available in local deliverables), notebooks, submission drafts. Large TIFFs are excluded from Git to keep the repository practical.
-- `workbench/afm-triad` — local offline workbench source, configs, synthetic demo inputs, tests, packaging notices.
-- `posters/` — three ISO A0 academic research posters (PDF + preview PNG + editable Python source/assets + provenance + preflight).
-- `presentation/` — `TRIAD-Presentation.pptx` (editable, native animations), `TRIAD-Presentation.pdf`, voiceover script, provisional SRT/VTT subtitles, timeline, animation cues, `TRIAD-Presentation-NoSubtitles.mp4`.
-- `reports/` — Workbench execution report (MD/PDF), environment comparison CSV, module validation summary CSV, scientific consistency report, portable acceptance report, model/failover log.
-- `submission/` — submission form drafts and final checklist (owner fills official forms).
+| Asset | Files |
+|---|---|
+| **Integrated project poster** | [A1 PDF](presentation/posters/AFM-TRIAD-Integrated-A1.pdf) · [PNG preview](presentation/posters/AFM-TRIAD-Integrated-A1_preview.png) |
+| **Challenge 2.10 poster** | [A1 PDF](presentation/posters/AFM-Thermal-Drift-2.10-A1.pdf) · [PNG preview](presentation/posters/AFM-Thermal-Drift-2.10-A1_preview.png) |
+| **Challenge 1.12 poster** | [A1 PDF](presentation/posters/AFM-Image-Quality-1.12-A1.pdf) · [PNG preview](presentation/posters/AFM-Image-Quality-1.12-A1_preview.png) |
+| **Challenge 1.14 poster** | [A1 PDF](presentation/posters/AFM-Force-Curve-1.14-A1.pdf) · [PNG preview](presentation/posters/AFM-Force-Curve-1.14-A1_preview.png) |
+| **Presentation** | [Editable PPTX](presentation/AFM-TRIAD-Presentation.pptx) · [PDF](presentation/AFM-TRIAD-Presentation.pdf) · [Speaking notes](presentation/SPEAKING-NOTES.md) · [Slides](presentation/slides/) |
+| **Presentation index** | [Complete asset index, figure gallery and links](presentation/PRESENTATION-INDEX.md) |
+| **Earlier videos and script** | [v1.0.0 Release](https://github.com/dFRYXlab/AFM-TRIAD/releases/tag/v1.0.0) (existing silent base video, provisional subtitles; no new video was produced for this pass) |
+| **Social preview** | [1280×640 project cover](presentation/previews/social-preview-1280x640.png) |
 
-## Limitations (summary)
-- **2.10:** synthetic digital twin with illustrative, uncalibrated parameters; no experimental AFM validation; trace-only preview/full raster without feedback-loop or scanner-dynamics simulation.
-- **1.12:** no verified real quality labels; score is cohort-relative, not an absolute grade or verified tip-degradation detector; shared artifacts and mild blur are disclosed failure modes.
-- **1.14:** offline subsampling only; no instrument acquisition speed-up tested; calibrated WaveMode interaction force is not independent quasi-static spectroscopy; interactive workbench uploaded-NHF mode uses a small training subset and is a demonstration, not the full grouped study.
-- **Workbench:** no genuine clean Windows VM/Sandbox test was possible; restricted-PATH isolated-process testing is not equivalent. Native PPTX animations were parsed by Microsoft PowerPoint (effects present on every slide) and PDF exported by PowerPoint; full live slideshow playback was not visually audited. No voiceover audio was recorded; subtitle timings are provisional. Demo montage is built from actual captured UI screenshots, not continuous screen capture.
-- **Rights:** raw dataset redistribution permission unestablished; derived figures/tables are provided for hackathon research and user review under the official challenge terms. Confirm permissions before public redistribution.
+Repository structure for new assets:
 
-## Licence
-Original code, documentation and derived figures in this repository are released under the MIT Licence (see `LICENSE`) to the extent permitted by the underlying dataset terms. Third-party libraries and datasets retain their own licences/terms.
+```text
+presentation/
+  posters/       four A1 landscape PDFs + PNG previews + preflight.json
+  slides/        rendered slide previews (slide01.png … slide10.png)
+  previews/      project cover / social preview
+  figures/       three result showcases, integrated overview, three methodology diagrams, source_data/
+  source/        make_figures.py, make_posters.py, make_deck.py, make_social_preview.py
+  reports/       links to technical reports and reproducibility docs
+  PRESENTATION-INDEX.md, SPEAKING-NOTES.md
+```
 
-## Citation
-AFM TRIAD / dFRYX LAB, *Microscopy Hackathon 3 — Challenges 2.10, 1.12, 1.14 and AFM TRIAD Workbench* (Version 1.0.0, 18 December 2026). Official challenge descriptions: KalininGroup, *2026_ML_for_Microscopy* (MIT repository); Challenges 1.12/1.14 proposed by Héctor Corte-León and Hans Gunstheimer (Nanosurf); Challenge 2.10 proposed by Denis Alikin (University of Aveiro). Methods: Fritsch & Carlson (1980) PCHIP; Jolliffe (2002) PCA; Golub & Van Loan (2013) matrix computations.
+## Detailed documentation
+
+- **Challenge 2.10:** [overview](challenges/challenge-2.10/README.md) · [methodology](challenges/challenge-2.10/docs/01_methodology.md) · [assumptions & limitations](challenges/challenge-2.10/docs/02_assumptions_and_limitations.md) · [validation](challenges/challenge-2.10/docs/04_validation_report.md) · [submission drafts](challenges/challenge-2.10/submission/PROJECT_SUMMARY.md) · [executed notebook](challenges/challenge-2.10/notebooks/walkthrough.ipynb)
+- **Challenge 1.12:** [overview](challenges/challenge-1.12/README.md) · [methodology](challenges/challenge-1.12/docs/METHODOLOGY.md) · [evaluation report](challenges/challenge-1.12/docs/EVALUATION_REPORT.md) · [limitations](challenges/challenge-1.12/docs/LIMITATIONS.md) · [submission drafts](challenges/challenge-1.12/submission/PROJECT_SUMMARY.md) · [executed notebook](challenges/challenge-1.12/notebooks/walkthrough.ipynb)
+- **Challenge 1.14:** [overview](challenges/challenge-1.14/README.md) · [methodology](challenges/challenge-1.14/docs/METHODOLOGY.md) · [results](challenges/challenge-1.14/docs/RESULTS.md) · [limitations & assumptions](challenges/challenge-1.14/docs/LIMITATIONS_AND_ASSUMPTIONS.md) · [submission drafts](challenges/challenge-1.14/submission/PROJECT_SUMMARY.md) · [executed notebook](challenges/challenge-1.14/notebooks/force_curve_reconstruction_walkthrough.ipynb)
+- **Workbench:** [README](workbench/afm-triad/README.md) · [usage & limitations](workbench/afm-triad/packaging/README.txt) · [third-party notices](NOTICE.md) · [reports](reports/)
+- **Raw data links:** [NOTICE.md](NOTICE.md#dataset-access-and-attribution) · official repository [KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy)
+
+## Limitations and scientific integrity
+
+- **2.10 is synthetic.** The four-node RC twin uses illustrative, uncalibrated parameters, a deterministic synthetic topography and trace-only raster timing; it does not simulate scanner feedback dynamics and is not experimentally validated.
+- **1.12 has no verified quality labels.** Q is calibrated to the cohort median and is not an absolute grade or a verified tip-degradation detector; mild blur and weak shared stripes are known failure modes.
+- **1.14 is offline only.** It quantifies subsampling reconstruction error and payload reduction; no AFM instrument was tested for acquisition speed-up, and worst-case curves show large errors. WaveMode interaction force is not independent quasi-static spectroscopy.
+- **Workbench scope.** The interactive RECONSTRUCT NHF upload mode is a small-subset demonstration, not the full grouped study; in-app SIMULATE previews at 160×160 versus the standalone 256×256 scan. A genuine clean Windows VM/Sandbox test was **not tested**; portable acceptance used a restricted-PATH extracted-ZIP test instead.
+- **Raw datasets are not redistributed.** Redistribution permission is unestablished; the repository contains code, derived tables/figures and synthetic demo inputs only. Derived tables and figures are for hackathon research and user review; confirm rights before public redistribution.
+- **No official submission was performed by the agent.** Official forms, final video approval and eligibility/rights confirmation remain owner-only actions.
+
+## References and acknowledgments
+
+Official challenges (Microscopy Hackathon 3): Challenge 2.10 *When Heat Bends the Image: A Digital Twin of Thermal Drift in Atomic Force Microscopy*, proposed by **Denis Alikin** (University of Aveiro); Challenges 1.12 *Data Quality* and 1.14 *Force Curve Reconstruction*, proposed by **Héctor Corte-León** and **Hans Gunstheimer** (Nanosurf). Official descriptions and data links: [KalininGroup/2026_ML_for_Microscopy](https://github.com/KalininGroup/2026_ML_for_Microscopy) (MIT repository). Methods: Fritsch & Carlson (1980) PCHIP; Jolliffe (2002) PCA; Golub & Van Loan (2013) matrix computations. Built with Python, NumPy, SciPy, pandas, matplotlib, Pillow, NSFopen, python-pptx, ReportLab and PyInstaller; see [NOTICE.md](NOTICE.md) for licences. With thanks to the hackathon organisers, challenge proposers and open-source contributors.
+
+**Licence:** original code, documentation and derived figures are released under the [MIT Licence](LICENSE) to the extent permitted by the underlying dataset terms. Third-party libraries and datasets keep their own licences and terms.

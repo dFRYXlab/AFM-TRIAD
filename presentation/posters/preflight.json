@@ -1,0 +1,142 @@
+{
+  "checked_utc": "2026-12-18T02:11:29.692236+00:00",
+  "expected_page_mm": [
+    841.0,
+    594.0
+  ],
+  "posters": {
+    "AFM-TRIAD-Integrated-A1": {
+      "pdf_bytes": 6016814,
+      "pages": 1,
+      "page_mm": [
+        841.0,
+        594.0
+      ],
+      "chars": 3822,
+      "fonts": [
+        {
+          "name": "FDNKRY+ArialMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        },
+        {
+          "name": "GPHTDL+Arial-BoldMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        }
+      ],
+      "preview_px": [
+        3476,
+        2455
+      ],
+      "checks": {
+        "one_page": true,
+        "A1_landscape_841x594": true,
+        "all_fonts_embedded": true,
+        "extractable_text": true,
+        "preview_png": true
+      },
+      "pass": true
+    },
+    "AFM-Thermal-Drift-2.10-A1": {
+      "pdf_bytes": 3150589,
+      "pages": 1,
+      "page_mm": [
+        841.0,
+        594.0
+      ],
+      "chars": 4075,
+      "fonts": [
+        {
+          "name": "LROJRB+ArialMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        },
+        {
+          "name": "HGKXRP+Arial-BoldMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        }
+      ],
+      "preview_px": [
+        3476,
+        2455
+      ],
+      "checks": {
+        "one_page": true,
+        "A1_landscape_841x594": true,
+        "all_fonts_embedded": true,
+        "extractable_text": true,
+        "preview_png": true
+      },
+      "pass": true
+    },
+    "AFM-Image-Quality-1.12-A1": {
+      "pdf_bytes": 4175689,
+      "pages": 1,
+      "page_mm": [
+        841.0,
+        594.0
+      ],
+      "chars": 4352,
+      "fonts": [
+        {
+          "name": "HDJLOH+ArialMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        },
+        {
+          "name": "GFKXTG+Arial-BoldMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        }
+      ],
+      "preview_px": [
+        3476,
+        2455
+      ],
+      "checks": {
+        "one_page": true,
+        "A1_landscape_841x594": true,
+        "all_fonts_embedded": true,
+        "extractable_text": true,
+        "preview_png": true
+      },
+      "pass": true
+    },
+    "AFM-Force-Curve-1.14-A1": {
+      "pdf_bytes": 2369518,
+      "pages": 1,
+      "page_mm": [
+        841.0,
+        594.0
+      ],
+      "chars": 4821,
+      "fonts": [
+        {
+          "name": "GPXMAI+ArialMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        },
+        {
+          "name": "BFGRIB+Arial-BoldMT",
+          "embedded": true,
+          "subtype": "/Type0"
+        }
+      ],
+      "preview_px": [
+        3476,
+        2455
+      ],
+      "checks": {
+        "one_page": true,
+        "A1_landscape_841x594": true,
+        "all_fonts_embedded": true,
+        "extractable_text": true,
+        "preview_png": true
+      },
+      "pass": true
+    }
+  },
+  "automated_preflight_pass": true
+}
